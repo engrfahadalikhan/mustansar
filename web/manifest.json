@@ -1,11 +1,11 @@
 {
-    "name": "Jalil AI Health",
-    "short_name": "Jalil AI",
+    "name": "Pakistan Telehealth Super App",
+    "short_name": "Pakistan Telehealth",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#F4F8FB",
     "theme_color": "#0E9F8F",
-    "description": "Research-led telehealth intelligence platform for Dr. Jalil Khan.",
+    "description": "Crystal-style telehealth super app for Pakistan, owned by Dr. Jalil Khan.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

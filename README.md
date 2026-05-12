@@ -1,6 +1,6 @@
-# Jalil AI Health Flutter
+# Pakistan Telehealth Super App Flutter
 
-Flutter telehealth super app prototype for Dr. Jalil Khan, with a research-led visual identity, AI-assisted care flows, and web, mobile, and desktop support.
+Flutter telehealth super app prototype for Dr. Jalil Khan, with a crystal-style visual identity, AI-assisted care flows, and web, mobile, and desktop support.
 
 ## Platforms
 
@@ -22,7 +22,7 @@ Flutter telehealth super app prototype for Dr. Jalil Khan, with a research-led v
 - `/admin/ris` radiology RIS/PACS
 - `/admin/pis` pharmacy information system
 - `/admin/billing` billing and finance
-- `/admin/insights` Jalil AI health insights and analytics
+- `/admin/insights` Pakistan Telehealth health insights and analytics
 
 ## Included Modules
 

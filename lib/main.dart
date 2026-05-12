@@ -1,12 +1,13 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-const kAppName = 'Jalil AI Health';
-const kAppShortName = 'Jalil AI';
+const kAppName = 'Pakistan Telehealth Super App';
+const kAppShortName = 'Pakistan Telehealth';
 const kAppOwner = 'Dr. Jalil Khan';
-const kAppTagline = 'Research-led telehealth intelligence';
+const kAppTagline = 'Crystal-clear digital healthcare for Pakistan';
 
 void main() {
   runApp(const MyApp());
@@ -22,8 +23,31 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
-        fontFamily: 'Arial',
+        fontFamily: 'Segoe UI',
+        fontFamilyFallback: const ['Inter', 'Roboto', 'Arial'],
         scaffoldBackgroundColor: AppColors.bg,
+        textTheme: const TextTheme(
+          displayLarge: TextStyle(
+            color: AppColors.ink,
+            fontWeight: FontWeight.w900,
+            letterSpacing: .1,
+          ),
+          headlineMedium: TextStyle(
+            color: AppColors.ink,
+            fontWeight: FontWeight.w900,
+            letterSpacing: .1,
+          ),
+          titleLarge: TextStyle(
+            color: AppColors.ink,
+            fontWeight: FontWeight.w900,
+            letterSpacing: .1,
+          ),
+          titleMedium: TextStyle(
+            color: AppColors.ink,
+            fontWeight: FontWeight.w800,
+          ),
+          bodyMedium: TextStyle(color: AppColors.muted, height: 1.45),
+        ),
         colorScheme: ColorScheme.fromSeed(
           seedColor: AppColors.teal,
           brightness: Brightness.light,
@@ -33,14 +57,14 @@ class MyApp extends StatelessWidget {
           surface: AppColors.surface,
         ),
         cardTheme: CardThemeData(
-          color: AppColors.surface,
-          elevation: 3,
+          color: AppColors.crystal,
+          elevation: 8,
           shadowColor: AppColors.shadow,
           surfaceTintColor: Colors.transparent,
           margin: EdgeInsets.zero,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
-            side: const BorderSide(color: AppColors.border),
+            side: const BorderSide(color: AppColors.crystalEdge),
           ),
         ),
         filledButtonTheme: FilledButtonThemeData(
@@ -127,29 +151,126 @@ String appInitialRoute() {
 }
 
 class AppColors {
-  static const teal = Color(0xFF0E9F8F);
-  static const tealDark = Color(0xFF115E59);
-  static const sapphire = Color(0xFF2563EB);
+  static const teal = Color(0xFF00B8A9);
+  static const tealDark = Color(0xFF0F766E);
+  static const sapphire = Color(0xFF2F80ED);
   static const blue = sapphire;
-  static const iris = Color(0xFF7C3AED);
+  static const iris = Color(0xFF7C5CFF);
   static const purple = iris;
-  static const green = Color(0xFF16A34A);
-  static const mint = Color(0xFFDDFBF1);
-  static const amber = Color(0xFFF59E0B);
+  static const green = Color(0xFF16B364);
+  static const mint = Color(0xFFE4FFF8);
+  static const aqua = Color(0xFF38BDF8);
+  static const amber = Color(0xFFF7A928);
   static const coral = Color(0xFFF97316);
   static const red = Color(0xFFDC2626);
   static const pink = Color(0xFFDB2777);
-  static const navy = Color(0xFF162033);
-  static const ink = Color(0xFF172033);
-  static const muted = Color(0xFF667085);
-  static const border = Color(0xFFDDE6F0);
-  static const borderStrong = Color(0xFFB9C7D8);
+  static const navy = Color(0xFF12233B);
+  static const ink = Color(0xFF101D32);
+  static const muted = Color(0xFF5F7189);
+  static const border = Color(0xFFD7E5F2);
+  static const borderStrong = Color(0xFFAFC4DC);
   static const surface = Color(0xFFFFFFFF);
-  static const surfaceWarm = Color(0xFFF8FBFD);
-  static const soft = Color(0xFFF2F7FA);
-  static const bg = Color(0xFFF4F8FB);
-  static const heroBg = Color(0xFFEAF8F5);
-  static const shadow = Color(0x1F233044);
+  static const surfaceWarm = Color(0xFFF8FCFF);
+  static const soft = Color(0xFFF1FAFF);
+  static const bg = Color(0xFFEEF7FF);
+  static const heroBg = Color(0xFFEAFBFF);
+  static const crystal = Color(0xEFFFFFFF);
+  static const crystalEdge = Color(0xB8FFFFFF);
+  static const crystalTint = Color(0x66DFF8FF);
+  static const shadow = Color(0x2B2F80ED);
+}
+
+class CrystalPanel extends StatelessWidget {
+  const CrystalPanel({
+    super.key,
+    required this.child,
+    this.accent = AppColors.teal,
+    this.padding = EdgeInsets.zero,
+    this.onTap,
+  });
+
+  final Widget child;
+  final Color accent;
+  final EdgeInsets padding;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: [
+          BoxShadow(
+            color: accent.withAlpha(40),
+            blurRadius: 28,
+            offset: const Offset(0, 14),
+          ),
+          const BoxShadow(
+            color: Color(0x33FFFFFF),
+            blurRadius: 6,
+            offset: Offset(-2, -2),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(8),
+        child: BackdropFilter(
+          filter: ui.ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: onTap,
+              borderRadius: BorderRadius.circular(8),
+              child: Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      Colors.white.withAlpha(242),
+                      Color.alphaBlend(accent.withAlpha(18), Colors.white),
+                      const Color(0xEAF7FDFF),
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: AppColors.crystalEdge),
+                ),
+                child: Stack(
+                  children: [
+                    Positioned(
+                      right: -42,
+                      top: -50,
+                      child: Container(
+                        width: 132,
+                        height: 132,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: accent.withAlpha(32),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      left: -36,
+                      bottom: -48,
+                      child: Container(
+                        width: 124,
+                        height: 124,
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: AppColors.crystalTint,
+                        ),
+                      ),
+                    ),
+                    Padding(padding: padding, child: child),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class AppRouter {
@@ -208,7 +329,10 @@ class AppRouter {
           child: PatientFormScreen(kind: PatientFormKind.dependent),
         );
       case '/home':
-        return const PatientShell(title: kAppShortName, child: PatientHomeScreen());
+        return const PatientShell(
+          title: kAppShortName,
+          child: PatientHomeScreen(),
+        );
       case '/doctors':
         return const PatientShell(
           title: 'Find Doctors',
@@ -411,7 +535,7 @@ class AppRouter {
         );
       case '/admin/insights':
         return const AdminShell(
-          title: 'Jalil AI Health Insights',
+          title: 'Pakistan Telehealth Insights',
           child: EnterpriseModuleScreen(module: EnterpriseModule.insights),
         );
       default:
@@ -870,30 +994,35 @@ class BrandMark extends StatelessWidget {
         ),
         if (!compact) ...[
           const SizedBox(width: 10),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                kAppShortName,
-                style: TextStyle(
-                  color: light ? Colors.white : AppColors.ink,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 17,
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 180),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  kAppShortName,
+                  style: TextStyle(
+                    color: light ? Colors.white : AppColors.ink,
+                    fontWeight: FontWeight.w900,
+                    fontSize: 16,
+                    height: 1.05,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              Text(
-                kAppOwner,
-                style: TextStyle(
-                  color: light ? Colors.white70 : AppColors.tealDark,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 10,
+                Text(
+                  kAppOwner,
+                  style: TextStyle(
+                    color: light ? Colors.white70 : AppColors.tealDark,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 10,
+                    height: 1.2,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ],
@@ -1048,65 +1177,49 @@ class FeatureCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(8),
-        onTap: item.route == null ? null : () => go(context, item.route!),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                Color.alphaBlend(item.color.withAlpha(14), Colors.white),
-                Colors.white,
+    return CrystalPanel(
+      accent: item.color,
+      onTap: item.route == null ? null : () => go(context, item.route!),
+      padding: EdgeInsets.all(dense ? 14 : 20),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final tight = constraints.maxHeight < 125;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              IconBubble(
+                icon: item.icon,
+                color: item.color,
+                size: tight ? 34 : (dense ? 38 : 46),
+              ),
+              SizedBox(height: tight ? 8 : 14),
+              Text(
+                item.title,
+                style: TextStyle(
+                  fontWeight: FontWeight.w900,
+                  fontSize: tight ? 13 : (dense ? 14 : 17),
+                  color: AppColors.ink,
+                ),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              if (!tight) ...[
+                const SizedBox(height: 7),
+                Text(
+                  item.subtitle,
+                  style: const TextStyle(
+                    color: AppColors.muted,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ],
-            ),
-          ),
-          child: Padding(
-            padding: EdgeInsets.all(dense ? 14 : 20),
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final tight = constraints.maxHeight < 125;
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    IconBubble(
-                      icon: item.icon,
-                      color: item.color,
-                      size: tight ? 34 : (dense ? 38 : 46),
-                    ),
-                    SizedBox(height: tight ? 8 : 14),
-                    Text(
-                      item.title,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w900,
-                        fontSize: tight ? 13 : (dense ? 14 : 17),
-                        color: AppColors.ink,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    if (!tight) ...[
-                      const SizedBox(height: 7),
-                      Text(
-                        item.subtitle,
-                        style: const TextStyle(
-                          color: AppColors.muted,
-                          fontSize: 13,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ],
-                );
-              },
-            ),
-          ),
-        ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -1126,8 +1239,8 @@ class IconBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final highlight = Color.alphaBlend(Colors.white.withAlpha(46), color);
-    final shade = Color.alphaBlend(Colors.black.withAlpha(34), color);
+    final highlight = Color.alphaBlend(Colors.white.withAlpha(82), color);
+    final shade = Color.alphaBlend(Colors.black.withAlpha(36), color);
     return Container(
       width: size,
       height: size,
@@ -1135,14 +1248,21 @@ class IconBubble extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [highlight, color, shade],
+          colors: [Colors.white.withAlpha(248), highlight, color, shade],
+          stops: const [0, .18, .62, 1],
         ),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: Colors.white.withAlpha(210)),
         boxShadow: [
           BoxShadow(
-            color: color.withAlpha(50),
-            blurRadius: 14,
-            offset: const Offset(0, 7),
+            color: color.withAlpha(68),
+            blurRadius: 18,
+            offset: const Offset(0, 8),
+          ),
+          const BoxShadow(
+            color: Color(0x80FFFFFF),
+            blurRadius: 4,
+            offset: Offset(-1, -1),
           ),
         ],
       ),
@@ -1163,9 +1283,16 @@ class Pill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
       decoration: BoxDecoration(
-        color: Color.alphaBlend(color.withAlpha(22), Colors.white),
+        color: Color.alphaBlend(color.withAlpha(24), Colors.white),
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: color.withAlpha(55)),
+        border: Border.all(color: color.withAlpha(70)),
+        boxShadow: [
+          BoxShadow(
+            color: color.withAlpha(18),
+            blurRadius: 12,
+            offset: const Offset(0, 5),
+          ),
+        ],
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -1179,7 +1306,7 @@ class Pill extends StatelessWidget {
             style: TextStyle(
               color: color,
               fontSize: 12,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w800,
             ),
           ),
         ],
@@ -1206,63 +1333,52 @@ class StatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      clipBehavior: Clip.antiAlias,
+    return CrystalPanel(
+      accent: color,
+      padding: const EdgeInsets.all(20),
       child: LayoutBuilder(
         builder: (context, constraints) {
           final tight = constraints.maxHeight < 175;
-          return DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Color.alphaBlend(color.withAlpha(12), Colors.white),
-                  Colors.white,
-                ],
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              IconBubble(icon: icon, color: color, size: tight ? 36 : 42),
+              SizedBox(height: tight ? 10 : 14),
+              Text(
+                value,
+                style: TextStyle(
+                  fontSize: tight ? 22 : 25,
+                  fontWeight: FontWeight.w900,
+                  color: AppColors.ink,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
-            ),
-            child: Padding(
-              padding: EdgeInsets.all(tight ? 16 : 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  IconBubble(icon: icon, color: color, size: tight ? 36 : 42),
-                  SizedBox(height: tight ? 10 : 14),
-                  Text(
-                    value,
-                    style: TextStyle(
-                      fontSize: tight ? 22 : 25,
-                      fontWeight: FontWeight.w900,
-                      color: AppColors.ink,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  SizedBox(height: tight ? 5 : 8),
-                  Text(
-                    label,
-                    style: const TextStyle(color: AppColors.muted),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  if (change != null) ...[
-                    SizedBox(height: tight ? 6 : 14),
-                    Text(
-                      change!,
-                      style: const TextStyle(
-                        color: AppColors.green,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 12,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                ],
+              SizedBox(height: tight ? 5 : 8),
+              Text(
+                label,
+                style: const TextStyle(
+                  color: AppColors.muted,
+                  fontWeight: FontWeight.w700,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
-            ),
+              if (change != null) ...[
+                SizedBox(height: tight ? 6 : 14),
+                Text(
+                  change!,
+                  style: const TextStyle(
+                    color: AppColors.green,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 12,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ],
           );
         },
       ),
@@ -1341,7 +1457,7 @@ class WebNavBar extends StatelessWidget {
                                   onTap: () => go(context, item.$2),
                                 ),
                               ListTile(
-                                title: const Text('Open Jalil AI'),
+                                title: const Text('Open App'),
                                 onTap: () => go(context, '/home'),
                               ),
                               ListTile(
@@ -1388,7 +1504,7 @@ class WebNavBar extends StatelessWidget {
                   ),
                   TextButton(
                     onPressed: () => go(context, '/home'),
-                    child: const Text('Open Jalil AI'),
+                    child: const Text('Open App'),
                   ),
                   TextButton(
                     onPressed: () => go(context, '/doctor/dashboard'),
@@ -1436,7 +1552,7 @@ class WebFooter extends StatelessWidget {
                 ('PIS', '/admin/pis'),
               ]),
               _footerColumn(context, 'Apps', [
-                ('Jalil AI Mobile', '/home'),
+                ('Mobile App', '/home'),
                 ('Doctor App', '/doctor/dashboard'),
                 ('Admin', '/admin/dashboard'),
               ]),
@@ -1492,7 +1608,15 @@ class WebHomeScreen extends StatelessWidget {
           Container(
             width: double.infinity,
             decoration: const BoxDecoration(
-              color: AppColors.heroBg,
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color(0xFFEAFBFF),
+                  Color(0xFFF7FDFF),
+                  Color(0xFFEFFFF8),
+                ],
+              ),
               border: Border(bottom: BorderSide(color: AppColors.border)),
             ),
             child: Center(
@@ -1532,7 +1656,7 @@ class WebHomeScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 18),
                           const Text(
-                            'A research-led healthcare super app for Pakistan with verified doctors, diagnostics, medicines, patient records, and AI-assisted care guidance.',
+                            'A crystal-clear healthcare super app for Pakistan with verified doctors, diagnostics, medicines, patient records, and AI-assisted care guidance.',
                             style: TextStyle(
                               fontSize: 17,
                               color: AppColors.muted,
@@ -1604,7 +1728,7 @@ class WebHomeScreen extends StatelessWidget {
           PageSection(
             title: 'Popular health packages',
             subtitle:
-                'Research-grade diagnostic packages with home sample and branch visit options.',
+                'Crystal-clear diagnostic packages with home sample and branch visit options.',
             child: ResponsiveGrid(
               minItemWidth: 310,
               aspectRatio: 1.35,
@@ -1671,88 +1795,88 @@ class HeroSearchCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      elevation: 8,
-      shadowColor: AppColors.shadow,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      child: Padding(
-        padding: const EdgeInsets.all(10),
-        child: Column(
-          children: [
-            LayoutBuilder(
-              builder: (context, constraints) {
-                final stacked = constraints.maxWidth < 640;
-                final cityField = SizedBox(
-                  width: stacked ? double.infinity : 190,
-                  child: DropdownButtonFormField<String>(
-                    isExpanded: true,
-                    initialValue: 'Lahore',
-                    decoration: const InputDecoration(
-                      prefixIcon: Icon(Icons.location_on_outlined),
-                      hintText: 'City',
-                    ),
-                    items: [
-                      for (final city in cities)
-                        DropdownMenuItem(value: city, child: Text(city)),
-                    ],
-                    onChanged: (_) {},
-                  ),
-                );
-                final searchField = TextFormField(
-                  decoration: const InputDecoration(
-                    prefixIcon: Icon(Icons.search_rounded),
-                    hintText:
-                        'Doctor, specialty, symptom, hospital, test or medicine',
-                  ),
-                );
-                final button = SizedBox(
-                  width: stacked ? double.infinity : 110,
-                  child: AppButton(label: 'Search', route: '/web/doctors'),
-                );
-                return stacked
-                    ? Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          cityField,
-                          const SizedBox(height: 8),
-                          searchField,
-                          const SizedBox(height: 8),
-                          button,
-                        ],
-                      )
-                    : Row(
-                        children: [
-                          cityField,
-                          const SizedBox(width: 8),
-                          Expanded(child: searchField),
-                          const SizedBox(width: 8),
-                          button,
-                        ],
-                      );
-              },
-            ),
-            const SizedBox(height: 12),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  const Text(
-                    'Popular:',
-                    style: TextStyle(color: AppColors.muted),
-                  ),
-                  for (final city in cities.take(5))
-                    ActionChip(
-                      label: Text(city),
-                      onPressed: () => go(context, '/web/doctors'),
-                    ),
-                ],
+    return CrystalPanel(
+      accent: AppColors.aqua,
+      padding: const EdgeInsets.all(10),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final stacked = constraints.maxWidth < 640;
+          final cityField = SizedBox(
+            width: stacked ? double.infinity : 190,
+            child: DropdownButtonFormField<String>(
+              isExpanded: true,
+              initialValue: 'Lahore',
+              decoration: const InputDecoration(
+                prefixIcon: Icon(Icons.location_on_outlined),
+                hintText: 'City',
               ),
+              items: [
+                for (final city in cities)
+                  DropdownMenuItem(value: city, child: Text(city)),
+              ],
+              onChanged: (_) {},
             ),
-          ],
-        ),
+          );
+          final searchField = TextFormField(
+            decoration: const InputDecoration(
+              prefixIcon: Icon(Icons.search_rounded),
+              hintText:
+                  'Doctor, specialty, symptom, hospital, test or medicine',
+            ),
+          );
+          final button = SizedBox(
+            width: stacked ? double.infinity : 110,
+            child: AppButton(label: 'Search', route: '/web/doctors'),
+          );
+          final fields = stacked
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    cityField,
+                    const SizedBox(height: 8),
+                    searchField,
+                    const SizedBox(height: 8),
+                    button,
+                  ],
+                )
+              : Row(
+                  children: [
+                    cityField,
+                    const SizedBox(width: 8),
+                    Expanded(child: searchField),
+                    const SizedBox(width: 8),
+                    button,
+                  ],
+                );
+          return Column(
+            children: [
+              fields,
+              const SizedBox(height: 12),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    const Text(
+                      'Popular:',
+                      style: TextStyle(
+                        color: AppColors.muted,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    for (final city in cities.take(5))
+                      ActionChip(
+                        label: Text(city),
+                        onPressed: () => go(context, '/web/doctors'),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -1763,89 +1887,85 @@ class HeroPreviewPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      elevation: 10,
-      shadowColor: AppColors.shadow,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      child: Padding(
-        padding: const EdgeInsets.all(22),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+    return CrystalPanel(
+      accent: AppColors.iris,
+      padding: const EdgeInsets.all(22),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const IconBubble(
+                icon: Icons.psychology_alt_rounded,
+                color: AppColors.iris,
+              ),
+              const SizedBox(width: 12),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'AI care signal',
+                      style: TextStyle(fontWeight: FontWeight.w900),
+                    ),
+                    Text(
+                      'Research dashboard by Dr. Jalil Khan',
+                      style: TextStyle(color: AppColors.muted),
+                    ),
+                  ],
+                ),
+              ),
+              const Pill('Live model', color: AppColors.green),
+            ],
+          ),
+          const SizedBox(height: 20),
+          const LinearProgressIndicator(
+            value: .72,
+            color: AppColors.sapphire,
+            backgroundColor: AppColors.border,
+          ),
+          const SizedBox(height: 20),
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: const [
+              Pill('eRx ready', icon: Icons.receipt_long_rounded),
+              Pill(
+                'Report QR verified',
+                color: AppColors.blue,
+                icon: Icons.qr_code_rounded,
+              ),
+              Pill(
+                'HL7 stream OK',
+                color: AppColors.green,
+                icon: Icons.sync_rounded,
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: AppColors.soft.withAlpha(224),
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: Colors.white.withAlpha(190)),
+            ),
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const IconBubble(
-                  icon: Icons.psychology_alt_rounded,
-                  color: AppColors.iris,
+                Text(
+                  'AI next-best clinical action',
+                  style: TextStyle(fontWeight: FontWeight.w900),
                 ),
-                const SizedBox(width: 12),
-                const Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'AI care signal',
-                        style: TextStyle(fontWeight: FontWeight.w800),
-                      ),
-                      Text(
-                        'Research dashboard by Dr. Jalil Khan',
-                        style: TextStyle(color: AppColors.muted),
-                      ),
-                    ],
-                  ),
-                ),
-                const Pill('Live model', color: AppColors.green),
-              ],
-            ),
-            const SizedBox(height: 20),
-            const LinearProgressIndicator(
-              value: .72,
-              color: AppColors.sapphire,
-              backgroundColor: AppColors.border,
-            ),
-            const SizedBox(height: 20),
-            Wrap(
-              spacing: 10,
-              runSpacing: 10,
-              children: const [
-                Pill('eRx ready', icon: Icons.receipt_long_rounded),
-                Pill(
-                  'Report QR verified',
-                  color: AppColors.blue,
-                  icon: Icons.qr_code_rounded,
-                ),
-                Pill(
-                  'HL7 stream OK',
-                  color: AppColors.green,
-                  icon: Icons.sync_rounded,
+                SizedBox(height: 7),
+                Text(
+                  '184 diabetic patients are overdue for HbA1c. Recommend a guided reminder and lab booking bundle.',
+                  style: TextStyle(color: AppColors.muted, height: 1.4),
                 ),
               ],
             ),
-            const SizedBox(height: 20),
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: AppColors.soft,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'AI next-best clinical action',
-                    style: TextStyle(fontWeight: FontWeight.w800),
-                  ),
-                  SizedBox(height: 7),
-                  Text(
-                    '184 diabetic patients are overdue for HbA1c. Recommend a guided reminder and lab booking bundle.',
-                    style: TextStyle(color: AppColors.muted, height: 1.4),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -1858,29 +1978,24 @@ class SymptomTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(8),
-        onTap: () => go(context, item.route ?? '/ai-symptom-checker'),
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Row(
-            children: [
-              IconBubble(icon: item.icon, color: item.color, size: 38),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  item.title,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.ink,
-                  ),
-                ),
+    return CrystalPanel(
+      accent: item.color,
+      onTap: () => go(context, item.route ?? '/ai-symptom-checker'),
+      padding: const EdgeInsets.all(14),
+      child: Row(
+        children: [
+          IconBubble(icon: item.icon, color: item.color, size: 38),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              item.title,
+              style: const TextStyle(
+                fontWeight: FontWeight.w900,
+                color: AppColors.ink,
               ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -2610,7 +2725,7 @@ class WebContentScreen extends StatelessWidget {
               route: '/web',
             ),
             ActionItem(
-              title: 'Jalil AI Mobile',
+              title: 'Mobile App',
               subtitle: 'Mobile experience',
               icon: Icons.phone_iphone_rounded,
               color: AppColors.blue,
@@ -3051,7 +3166,7 @@ class PatientHomeScreen extends StatelessWidget {
               ),
               SizedBox(height: 7),
               Text(
-                'Jalil AI Health is ready for your next care step.',
+                'Pakistan Telehealth is ready for your next care step.',
                 style: TextStyle(color: Colors.white),
               ),
             ],
@@ -4597,7 +4712,10 @@ class _Sidebar extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 3),
                     child: ListTile(
-                      leading: Icon(item.icon, color: Colors.white.withAlpha(214)),
+                      leading: Icon(
+                        item.icon,
+                        color: Colors.white.withAlpha(214),
+                      ),
                       title: Text(
                         item.label,
                         style: const TextStyle(

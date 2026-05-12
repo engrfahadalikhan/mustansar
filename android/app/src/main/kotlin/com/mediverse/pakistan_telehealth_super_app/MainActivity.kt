@@ -1,4 +1,4 @@
-package com.mediverse.jalil_ai_health
+package com.mediverse.pakistan_telehealth_super_app
 
 import io.flutter.embedding.android.FlutterActivity
 

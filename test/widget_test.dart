@@ -1,17 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
-import 'package:jalil_ai_health/main.dart';
+import 'package:pakistan_telehealth_super_app_flutter/main.dart';
 
 void main() {
-  testWidgets('Jalil AI Health opens the public web home', (tester) async {
+  testWidgets('Pakistan Telehealth opens the public web home', (tester) async {
     await tester.pumpWidget(const MyApp());
     await tester.pump(const Duration(milliseconds: 100));
 
-    expect(find.text('Jalil AI'), findsWidgets);
-    expect(
-      find.text('Jalil AI Health'),
-      findsOneWidget,
-    );
+    expect(find.text('Pakistan Telehealth'), findsWidgets);
+    expect(find.text('Pakistan Telehealth Super App'), findsOneWidget);
     expect(find.text('Video Consultation'), findsOneWidget);
   });
 
@@ -21,7 +18,7 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 100));
 
-    expect(find.text('Jalil AI'), findsOneWidget);
+    expect(find.text('Pakistan Telehealth'), findsOneWidget);
     expect(find.text('Welcome, Muhammad Ali'), findsOneWidget);
     expect(find.text('Find Doctor'), findsOneWidget);
   });

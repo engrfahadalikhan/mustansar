@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "Dr. Jalil Khan" "\0"
-            VALUE "FileDescription", "Jalil AI Health" "\0"
+            VALUE "FileDescription", "Pakistan Telehealth Super App" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "Jalil AI Health" "\0"
+            VALUE "InternalName", "Pakistan Telehealth Super App" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 Dr. Jalil Khan. All rights reserved." "\0"
-            VALUE "OriginalFilename", "JalilAIHealth.exe" "\0"
-            VALUE "ProductName", "Jalil AI Health" "\0"
+            VALUE "OriginalFilename", "PakistanTelehealthSuperApp.exe" "\0"
+            VALUE "ProductName", "Pakistan Telehealth Super App" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
