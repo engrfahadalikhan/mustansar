@@ -3,6 +3,11 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+const kAppName = 'Jalil AI Health';
+const kAppShortName = 'Jalil AI';
+const kAppOwner = 'Dr. Jalil Khan';
+const kAppTagline = 'Research-led telehealth intelligence';
+
 void main() {
   runApp(const MyApp());
 }
@@ -13,7 +18,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'MediVerse Health',
+      title: kAppName,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
@@ -23,32 +28,88 @@ class MyApp extends StatelessWidget {
           seedColor: AppColors.teal,
           brightness: Brightness.light,
           primary: AppColors.teal,
-          secondary: AppColors.blue,
-          surface: Colors.white,
+          secondary: AppColors.sapphire,
+          tertiary: AppColors.iris,
+          surface: AppColors.surface,
         ),
         cardTheme: CardThemeData(
-          color: Colors.white,
-          elevation: 0,
+          color: AppColors.surface,
+          elevation: 3,
+          shadowColor: AppColors.shadow,
+          surfaceTintColor: Colors.transparent,
           margin: EdgeInsets.zero,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(8),
             side: const BorderSide(color: AppColors.border),
+          ),
+        ),
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.teal,
+            foregroundColor: Colors.white,
+            elevation: 0,
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+            textStyle: const TextStyle(fontWeight: FontWeight.w800),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
+          ),
+        ),
+        outlinedButtonTheme: OutlinedButtonThemeData(
+          style: OutlinedButton.styleFrom(
+            foregroundColor: AppColors.tealDark,
+            side: const BorderSide(color: AppColors.borderStrong),
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+            textStyle: const TextStyle(fontWeight: FontWeight.w800),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
+          ),
+        ),
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(
+            foregroundColor: AppColors.navy,
+            textStyle: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+        ),
+        chipTheme: ChipThemeData(
+          backgroundColor: AppColors.surfaceWarm,
+          selectedColor: AppColors.mint,
+          side: const BorderSide(color: AppColors.border),
+          labelStyle: const TextStyle(
+            color: AppColors.ink,
+            fontWeight: FontWeight.w700,
+          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        ),
+        navigationBarTheme: NavigationBarThemeData(
+          backgroundColor: AppColors.surface,
+          indicatorColor: AppColors.mint,
+          labelTextStyle: WidgetStateProperty.all(
+            const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+          ),
+          iconTheme: WidgetStateProperty.resolveWith(
+            (states) => IconThemeData(
+              color: states.contains(WidgetState.selected)
+                  ? AppColors.tealDark
+                  : AppColors.muted,
+            ),
           ),
         ),
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
-          fillColor: AppColors.soft,
+          fillColor: AppColors.surfaceWarm,
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(8),
             borderSide: BorderSide.none,
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(8),
             borderSide: const BorderSide(color: AppColors.border),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: const BorderSide(color: AppColors.teal, width: 1.4),
+            borderRadius: BorderRadius.circular(8),
+            borderSide: const BorderSide(color: AppColors.sapphire, width: 1.5),
           ),
         ),
       ),
@@ -66,20 +127,29 @@ String appInitialRoute() {
 }
 
 class AppColors {
-  static const teal = Color(0xFF00A99D);
-  static const tealDark = Color(0xFF007F78);
-  static const blue = Color(0xFF2563EB);
-  static const green = Color(0xFF10B981);
+  static const teal = Color(0xFF0E9F8F);
+  static const tealDark = Color(0xFF115E59);
+  static const sapphire = Color(0xFF2563EB);
+  static const blue = sapphire;
+  static const iris = Color(0xFF7C3AED);
+  static const purple = iris;
+  static const green = Color(0xFF16A34A);
+  static const mint = Color(0xFFDDFBF1);
   static const amber = Color(0xFFF59E0B);
-  static const red = Color(0xFFEF4444);
-  static const purple = Color(0xFF8B5CF6);
-  static const pink = Color(0xFFEC4899);
-  static const navy = Color(0xFF0F172A);
-  static const ink = Color(0xFF111827);
-  static const muted = Color(0xFF64748B);
-  static const border = Color(0xFFE2E8F0);
-  static const soft = Color(0xFFF8FAFC);
-  static const bg = Color(0xFFF6F8FB);
+  static const coral = Color(0xFFF97316);
+  static const red = Color(0xFFDC2626);
+  static const pink = Color(0xFFDB2777);
+  static const navy = Color(0xFF162033);
+  static const ink = Color(0xFF172033);
+  static const muted = Color(0xFF667085);
+  static const border = Color(0xFFDDE6F0);
+  static const borderStrong = Color(0xFFB9C7D8);
+  static const surface = Color(0xFFFFFFFF);
+  static const surfaceWarm = Color(0xFFF8FBFD);
+  static const soft = Color(0xFFF2F7FA);
+  static const bg = Color(0xFFF4F8FB);
+  static const heroBg = Color(0xFFEAF8F5);
+  static const shadow = Color(0x1F233044);
 }
 
 class AppRouter {
@@ -138,7 +208,7 @@ class AppRouter {
           child: PatientFormScreen(kind: PatientFormKind.dependent),
         );
       case '/home':
-        return const PatientShell(title: 'Patient App', child: PatientHomeScreen());
+        return const PatientShell(title: kAppShortName, child: PatientHomeScreen());
       case '/doctors':
         return const PatientShell(
           title: 'Find Doctors',
@@ -341,7 +411,7 @@ class AppRouter {
         );
       case '/admin/insights':
         return const AdminShell(
-          title: 'MediVerse Health Insights',
+          title: 'Jalil AI Health Insights',
           child: EnterpriseModuleScreen(module: EnterpriseModule.insights),
         );
       default:
@@ -761,16 +831,41 @@ class BrandMark extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          width: 42,
-          height: 42,
+          width: 44,
+          height: 44,
           decoration: BoxDecoration(
-            color: AppColors.teal,
-            borderRadius: BorderRadius.circular(13),
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [AppColors.teal, AppColors.sapphire, AppColors.iris],
+            ),
+            borderRadius: BorderRadius.circular(8),
+            boxShadow: const [
+              BoxShadow(
+                color: AppColors.shadow,
+                blurRadius: 16,
+                offset: Offset(0, 8),
+              ),
+            ],
           ),
-          child: const Icon(
-            Icons.favorite_rounded,
-            color: Colors.white,
-            size: 22,
+          child: const Stack(
+            alignment: Alignment.center,
+            children: [
+              Icon(
+                Icons.health_and_safety_rounded,
+                color: Colors.white,
+                size: 25,
+              ),
+              Positioned(
+                right: 6,
+                top: 6,
+                child: Icon(
+                  Icons.auto_awesome_rounded,
+                  color: Color(0xFFFDE68A),
+                  size: 11,
+                ),
+              ),
+            ],
           ),
         ),
         if (!compact) ...[
@@ -779,20 +874,24 @@ class BrandMark extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'MediVerse',
+                kAppShortName,
                 style: TextStyle(
                   color: light ? Colors.white : AppColors.ink,
                   fontWeight: FontWeight.w800,
                   fontSize: 17,
                 ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
               Text(
-                'HEALTH',
+                kAppOwner,
                 style: TextStyle(
-                  color: light ? Colors.white70 : AppColors.muted,
+                  color: light ? Colors.white70 : AppColors.tealDark,
                   fontWeight: FontWeight.w700,
                   fontSize: 10,
                 ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
             ],
           ),
@@ -837,7 +936,7 @@ class AppButton extends StatelessWidget {
         backgroundColor: AppColors.teal,
         foregroundColor: Colors.white,
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
       onPressed: handler,
       child: child,
@@ -950,49 +1049,62 @@ class FeatureCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(8),
         onTap: item.route == null ? null : () => go(context, item.route!),
-        child: Padding(
-          padding: EdgeInsets.all(dense ? 14 : 20),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final tight = constraints.maxHeight < 125;
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  IconBubble(
-                    icon: item.icon,
-                    color: item.color,
-                    size: tight ? 34 : (dense ? 38 : 46),
-                  ),
-                  SizedBox(height: tight ? 8 : 14),
-                  Text(
-                    item.title,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w800,
-                      fontSize: tight ? 13 : (dense ? 14 : 17),
-                      color: AppColors.ink,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Color.alphaBlend(item.color.withAlpha(14), Colors.white),
+                Colors.white,
+              ],
+            ),
+          ),
+          child: Padding(
+            padding: EdgeInsets.all(dense ? 14 : 20),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final tight = constraints.maxHeight < 125;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    IconBubble(
+                      icon: item.icon,
+                      color: item.color,
+                      size: tight ? 34 : (dense ? 38 : 46),
                     ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  if (!tight) ...[
-                    const SizedBox(height: 7),
+                    SizedBox(height: tight ? 8 : 14),
                     Text(
-                      item.subtitle,
-                      style: const TextStyle(
-                        color: AppColors.muted,
-                        fontSize: 13,
+                      item.title,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w900,
+                        fontSize: tight ? 13 : (dense ? 14 : 17),
+                        color: AppColors.ink,
                       ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
+                    if (!tight) ...[
+                      const SizedBox(height: 7),
+                      Text(
+                        item.subtitle,
+                        style: const TextStyle(
+                          color: AppColors.muted,
+                          fontSize: 13,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
                   ],
-                ],
-              );
-            },
+                );
+              },
+            ),
           ),
         ),
       ),
@@ -1014,12 +1126,25 @@ class IconBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final highlight = Color.alphaBlend(Colors.white.withAlpha(46), color);
+    final shade = Color.alphaBlend(Colors.black.withAlpha(34), color);
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(14),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [highlight, color, shade],
+        ),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: color.withAlpha(50),
+            blurRadius: 14,
+            offset: const Offset(0, 7),
+          ),
+        ],
       ),
       child: Icon(icon, color: Colors.white, size: size * .52),
     );
@@ -1082,48 +1207,61 @@ class StatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      clipBehavior: Clip.antiAlias,
       child: LayoutBuilder(
         builder: (context, constraints) {
           final tight = constraints.maxHeight < 175;
-          return Padding(
-            padding: EdgeInsets.all(tight ? 16 : 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                IconBubble(icon: icon, color: color, size: tight ? 36 : 42),
-                SizedBox(height: tight ? 10 : 14),
-                Text(
-                  value,
-                  style: TextStyle(
-                    fontSize: tight ? 22 : 25,
-                    fontWeight: FontWeight.w900,
-                    color: AppColors.ink,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                SizedBox(height: tight ? 5 : 8),
-                Text(
-                  label,
-                  style: const TextStyle(color: AppColors.muted),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                if (change != null) ...[
-                  SizedBox(height: tight ? 6 : 14),
+          return DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color.alphaBlend(color.withAlpha(12), Colors.white),
+                  Colors.white,
+                ],
+              ),
+            ),
+            child: Padding(
+              padding: EdgeInsets.all(tight ? 16 : 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  IconBubble(icon: icon, color: color, size: tight ? 36 : 42),
+                  SizedBox(height: tight ? 10 : 14),
                   Text(
-                    change!,
-                    style: const TextStyle(
-                      color: AppColors.green,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 12,
+                    value,
+                    style: TextStyle(
+                      fontSize: tight ? 22 : 25,
+                      fontWeight: FontWeight.w900,
+                      color: AppColors.ink,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
+                  SizedBox(height: tight ? 5 : 8),
+                  Text(
+                    label,
+                    style: const TextStyle(color: AppColors.muted),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  if (change != null) ...[
+                    SizedBox(height: tight ? 6 : 14),
+                    Text(
+                      change!,
+                      style: const TextStyle(
+                        color: AppColors.green,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 12,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           );
         },
@@ -1172,7 +1310,10 @@ class WebNavBar extends StatelessWidget {
       ('Corporate', '/web/corporate'),
     ];
     return Container(
-      color: Colors.white,
+      decoration: const BoxDecoration(
+        color: AppColors.surface,
+        border: Border(bottom: BorderSide(color: AppColors.border)),
+      ),
       padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
       child: Center(
         child: ConstrainedBox(
@@ -1200,7 +1341,7 @@ class WebNavBar extends StatelessWidget {
                                   onTap: () => go(context, item.$2),
                                 ),
                               ListTile(
-                                title: const Text('Open Patient App'),
+                                title: const Text('Open Jalil AI'),
                                 onTap: () => go(context, '/home'),
                               ),
                               ListTile(
@@ -1247,7 +1388,7 @@ class WebNavBar extends StatelessWidget {
                   ),
                   TextButton(
                     onPressed: () => go(context, '/home'),
-                    child: const Text('Open Patient App'),
+                    child: const Text('Open Jalil AI'),
                   ),
                   TextButton(
                     onPressed: () => go(context, '/doctor/dashboard'),
@@ -1295,7 +1436,7 @@ class WebFooter extends StatelessWidget {
                 ('PIS', '/admin/pis'),
               ]),
               _footerColumn(context, 'Apps', [
-                ('Patient App', '/home'),
+                ('Jalil AI Mobile', '/home'),
                 ('Doctor App', '/doctor/dashboard'),
                 ('Admin', '/admin/dashboard'),
               ]),
@@ -1350,7 +1491,10 @@ class WebHomeScreen extends StatelessWidget {
         children: [
           Container(
             width: double.infinity,
-            color: const Color(0xFFEFFCFB),
+            decoration: const BoxDecoration(
+              color: AppColors.heroBg,
+              border: Border(bottom: BorderSide(color: AppColors.border)),
+            ),
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 1220),
@@ -1366,12 +1510,19 @@ class WebHomeScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Pill(
-                            '12,000+ PMDC-verified providers',
-                            icon: Icons.verified_rounded,
+                            'Founded for Dr. Jalil Khan',
+                            color: AppColors.iris,
+                            icon: Icons.verified_user_rounded,
+                          ),
+                          const SizedBox(height: 10),
+                          const Pill(
+                            'AI research and clinical intelligence',
+                            color: AppColors.sapphire,
+                            icon: Icons.auto_awesome_rounded,
                           ),
                           const SizedBox(height: 28),
                           Text(
-                            "Pakistan's trusted digital front door to healthcare",
+                            kAppName,
                             style: TextStyle(
                               fontSize: wide ? 48 : 34,
                               height: 1.14,
@@ -1381,7 +1532,7 @@ class WebHomeScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 18),
                           const Text(
-                            'Find verified doctors, book lab and radiology tests, order authentic medicines, and access reports - all in one place.',
+                            'A research-led healthcare super app for Pakistan with verified doctors, diagnostics, medicines, patient records, and AI-assisted care guidance.',
                             style: TextStyle(
                               fontSize: 17,
                               color: AppColors.muted,
@@ -1453,7 +1604,7 @@ class WebHomeScreen extends StatelessWidget {
           PageSection(
             title: 'Popular health packages',
             subtitle:
-                'IDC-style diagnostic packages with home sample and branch visit options.',
+                'Research-grade diagnostic packages with home sample and branch visit options.',
             child: ResponsiveGrid(
               minItemWidth: 310,
               aspectRatio: 1.35,
@@ -1521,9 +1672,9 @@ class HeroSearchCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      elevation: 10,
-      shadowColor: Colors.black12,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      elevation: 8,
+      shadowColor: AppColors.shadow,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       child: Padding(
         padding: const EdgeInsets.all(10),
         child: Column(
@@ -1613,9 +1764,10 @@ class HeroPreviewPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      elevation: 8,
-      shadowColor: Colors.black12,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+      clipBehavior: Clip.antiAlias,
+      elevation: 10,
+      shadowColor: AppColors.shadow,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       child: Padding(
         padding: const EdgeInsets.all(22),
         child: Column(
@@ -1624,8 +1776,8 @@ class HeroPreviewPanel extends StatelessWidget {
             Row(
               children: [
                 const IconBubble(
-                  icon: Icons.video_call_rounded,
-                  color: AppColors.teal,
+                  icon: Icons.psychology_alt_rounded,
+                  color: AppColors.iris,
                 ),
                 const SizedBox(width: 12),
                 const Expanded(
@@ -1633,23 +1785,23 @@ class HeroPreviewPanel extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Next consult',
+                        'AI care signal',
                         style: TextStyle(fontWeight: FontWeight.w800),
                       ),
                       Text(
-                        'Dr. Ayesha - Dermatologist',
+                        'Research dashboard by Dr. Jalil Khan',
                         style: TextStyle(color: AppColors.muted),
                       ),
                     ],
                   ),
                 ),
-                const Pill('Live soon', color: AppColors.green),
+                const Pill('Live model', color: AppColors.green),
               ],
             ),
             const SizedBox(height: 20),
             const LinearProgressIndicator(
               value: .72,
-              color: AppColors.teal,
+              color: AppColors.sapphire,
               backgroundColor: AppColors.border,
             ),
             const SizedBox(height: 20),
@@ -1675,18 +1827,18 @@ class HeroPreviewPanel extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: AppColors.soft,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(8),
               ),
               child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'AI next-best action',
+                    'AI next-best clinical action',
                     style: TextStyle(fontWeight: FontWeight.w800),
                   ),
                   SizedBox(height: 7),
                   Text(
-                    '184 diabetic patients overdue for HbA1c. Send reminder bundle.',
+                    '184 diabetic patients are overdue for HbA1c. Recommend a guided reminder and lab booking bundle.',
                     style: TextStyle(color: AppColors.muted, height: 1.4),
                   ),
                 ],
@@ -1707,8 +1859,9 @@ class SymptomTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(8),
         onTap: () => go(context, item.route ?? '/ai-symptom-checker'),
         child: Padding(
           padding: const EdgeInsets.all(14),
@@ -1746,7 +1899,13 @@ class TrustStrip extends StatelessWidget {
     ];
     return Container(
       width: double.infinity,
-      color: AppColors.tealDark,
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+          colors: [AppColors.tealDark, AppColors.navy, AppColors.iris],
+        ),
+      ),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 34),
       child: Center(
         child: ConstrainedBox(
@@ -2451,7 +2610,7 @@ class WebContentScreen extends StatelessWidget {
               route: '/web',
             ),
             ActionItem(
-              title: 'Patient App',
+              title: 'Jalil AI Mobile',
               subtitle: 'Mobile experience',
               icon: Icons.phone_iphone_rounded,
               color: AppColors.blue,
@@ -2495,7 +2654,7 @@ class PatientShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFEFF3F7),
+      backgroundColor: AppColors.bg,
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -2509,13 +2668,23 @@ class PatientShell extends StatelessWidget {
                 width: shellWidth.toDouble(),
                 height: constraints.maxHeight,
                 child: Container(
-                  color: Colors.white,
+                  decoration: const BoxDecoration(
+                    color: AppColors.surface,
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.shadow,
+                        blurRadius: 24,
+                        offset: Offset(0, 12),
+                      ),
+                    ],
+                  ),
                   child: Column(
                     children: [
                       Container(
                         height: 64,
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         decoration: const BoxDecoration(
+                          color: AppColors.surface,
                           border: Border(
                             bottom: BorderSide(color: AppColors.border),
                           ),
@@ -2523,7 +2692,7 @@ class PatientShell extends StatelessWidget {
                         child: Row(
                           children: [
                             if (Navigator.of(context).canPop() &&
-                                title != 'Patient App')
+                                title != kAppShortName)
                               IconButton(
                                 onPressed: () =>
                                     Navigator.of(context).maybePop(),
@@ -2856,9 +3025,18 @@ class PatientHomeScreen extends StatelessWidget {
           padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [AppColors.green, AppColors.teal],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [AppColors.teal, AppColors.sapphire, AppColors.iris],
             ),
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(8),
+            boxShadow: const [
+              BoxShadow(
+                color: AppColors.shadow,
+                blurRadius: 20,
+                offset: Offset(0, 10),
+              ),
+            ],
           ),
           child: const Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -2873,7 +3051,7 @@ class PatientHomeScreen extends StatelessWidget {
               ),
               SizedBox(height: 7),
               Text(
-                'How can we help you today?',
+                'Jalil AI Health is ready for your next care step.',
                 style: TextStyle(color: Colors.white),
               ),
             ],
@@ -2890,7 +3068,7 @@ class PatientHomeScreen extends StatelessWidget {
         Card(
           color: const Color(0xFFFFFBEB),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(8),
             side: const BorderSide(color: Color(0xFFFDE68A)),
           ),
           child: ListTile(
@@ -2943,7 +3121,7 @@ class MobileActionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(8),
       onTap: item.route == null ? null : () => go(context, item.route!),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -3066,7 +3244,7 @@ class PromoCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(8),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -3241,7 +3419,7 @@ class ChoiceCard extends StatelessWidget {
     return Card(
       color: selected ? AppColors.teal.withAlpha(20) : Colors.white,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(8),
         side: BorderSide(color: selected ? AppColors.teal : AppColors.border),
       ),
       child: Padding(
@@ -3355,7 +3533,7 @@ class TeleconsultScreen extends StatelessWidget {
           height: 250,
           decoration: BoxDecoration(
             color: AppColors.navy,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(8),
           ),
           child: const Center(
             child: Icon(
@@ -3495,7 +3673,7 @@ class PatientFeatureScreen extends StatelessWidget {
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
             color: model.color.withAlpha(24),
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(8),
           ),
           child: Row(
             children: [
@@ -3952,8 +4130,8 @@ class DoctorShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return DashboardShell(
       title: title,
-      subtitle: 'Doctor mobile and desktop console',
-      navTitle: 'Doctor Console',
+      subtitle: 'AI-assisted care workspace for clinicians',
+      navTitle: 'Care Console',
       navItems: const [
         NavItem('Dashboard', Icons.dashboard_rounded, '/doctor/dashboard'),
         NavItem('Schedule', Icons.calendar_month_rounded, '/doctor/schedule'),
@@ -4245,8 +4423,8 @@ class AdminShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return DashboardShell(
       title: title,
-      subtitle: 'Enterprise healthcare operations',
-      navTitle: 'Enterprise Console',
+      subtitle: 'Research, AI analytics and enterprise operations',
+      navTitle: 'Jalil Intelligence',
       navItems: const [
         NavItem(
           'Super Admin',
@@ -4336,8 +4514,14 @@ class DashboardShell extends StatelessWidget {
                 ),
               ),
               const CircleAvatar(
-                backgroundColor: Color(0xFFCCFBF1),
-                child: Text('IY', style: TextStyle(color: AppColors.teal)),
+                backgroundColor: AppColors.mint,
+                child: Text(
+                  'JK',
+                  style: TextStyle(
+                    color: AppColors.tealDark,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
               ),
             ],
           ),
@@ -4381,7 +4565,13 @@ class _Sidebar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.navy,
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [AppColors.navy, Color(0xFF17313A), AppColors.tealDark],
+        ),
+      ),
       child: Column(
         children: [
           Padding(
@@ -4407,7 +4597,7 @@ class _Sidebar extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 3),
                     child: ListTile(
-                      leading: Icon(item.icon, color: Colors.white70),
+                      leading: Icon(item.icon, color: Colors.white.withAlpha(214)),
                       title: Text(
                         item.label,
                         style: const TextStyle(
@@ -4416,7 +4606,7 @@ class _Sidebar extends StatelessWidget {
                         ),
                       ),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(8),
                       ),
                       onTap: () => go(context, item.route),
                     ),
@@ -5149,7 +5339,7 @@ class ModulePage extends StatelessWidget {
           padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
             color: model.color.withAlpha(22),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(8),
             border: Border.all(color: model.color.withAlpha(42)),
           ),
           child: Row(
@@ -5230,7 +5420,7 @@ class DetailCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(8),
         onTap: action,
         child: Padding(
           padding: const EdgeInsets.all(18),

@@ -1,11 +1,11 @@
 {
-    "name": "pakistan_telehealth_super_app_flutter",
-    "short_name": "pakistan_telehealth_super_app_flutter",
+    "name": "Jalil AI Health",
+    "short_name": "Jalil AI",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F4F8FB",
+    "theme_color": "#0E9F8F",
+    "description": "Research-led telehealth intelligence platform for Dr. Jalil Khan.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.mediverse" "\0"
-            VALUE "FileDescription", "pakistan_telehealth_super_app_flutter" "\0"
+            VALUE "CompanyName", "Dr. Jalil Khan" "\0"
+            VALUE "FileDescription", "Jalil AI Health" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "pakistan_telehealth_super_app_flutter" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.mediverse. All rights reserved." "\0"
-            VALUE "OriginalFilename", "pakistan_telehealth_super_app_flutter.exe" "\0"
-            VALUE "ProductName", "pakistan_telehealth_super_app_flutter" "\0"
+            VALUE "InternalName", "Jalil AI Health" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Dr. Jalil Khan. All rights reserved." "\0"
+            VALUE "OriginalFilename", "JalilAIHealth.exe" "\0"
+            VALUE "ProductName", "Jalil AI Health" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

@@ -1,6 +1,6 @@
-# Pakistan Telehealth Super App Flutter
+# Jalil AI Health Flutter
 
-Flutter conversion of the Figma/React "Pakistan Telehealth Super App" prototype.
+Flutter telehealth super app prototype for Dr. Jalil Khan, with a research-led visual identity, AI-assisted care flows, and web, mobile, and desktop support.
 
 ## Platforms
 
@@ -22,7 +22,7 @@ Flutter conversion of the Figma/React "Pakistan Telehealth Super App" prototype.
 - `/admin/ris` radiology RIS/PACS
 - `/admin/pis` pharmacy information system
 - `/admin/billing` billing and finance
-- `/admin/insights` health insights and AI analytics
+- `/admin/insights` Jalil AI health insights and analytics
 
 ## Included Modules
 
