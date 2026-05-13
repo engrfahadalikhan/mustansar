@@ -1,0 +1,20 @@
+﻿name: auth_module
+description: "Auth feature ownership package for patient, doctor, and admin identity flows."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_utils:
+    path: ../shared_utils
+  ui_kit:
+    path: ../ui_kit
+  firebase_services:
+    path: ../firebase_services
+
+dev_dependencies:
+  flutter_lints: ^5.0.0

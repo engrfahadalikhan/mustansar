@@ -1,0 +1,302 @@
+import 'package:flutter/material.dart';
+import 'package:shared_models/shared_models.dart';
+
+import 'action_item.dart';
+import 'app_colors.dart';
+
+const cities = [
+  'Lahore',
+  'Karachi',
+  'Islamabad',
+  'Multan',
+  'Peshawar',
+  'Faisalabad',
+  'Rawalpindi',
+];
+
+const quickActions = [
+  ActionItem(
+    title: 'Video Consultation',
+    subtitle: 'Talk to a doctor in minutes',
+    icon: Icons.videocam_rounded,
+    color: AppColors.teal,
+    route: '/web/doctors',
+  ),
+  ActionItem(
+    title: 'In-clinic Visit',
+    subtitle: 'Book at a nearby clinic',
+    icon: Icons.apartment_rounded,
+    color: AppColors.blue,
+    route: '/web/doctors',
+  ),
+  ActionItem(
+    title: 'Lab Tests',
+    subtitle: '5,000+ verified tests',
+    icon: Icons.science_rounded,
+    color: AppColors.purple,
+    route: '/web/labs',
+  ),
+  ActionItem(
+    title: 'Radiology',
+    subtitle: 'MRI, CT, X-Ray, USG',
+    icon: Icons.biotech_rounded,
+    color: AppColors.blue,
+    route: '/web/labs',
+  ),
+  ActionItem(
+    title: 'Medicine Delivery',
+    subtitle: 'Authentic medicines',
+    icon: Icons.medication_rounded,
+    color: AppColors.green,
+    route: '/web/medicines',
+  ),
+  ActionItem(
+    title: 'Home Sample',
+    subtitle: 'Phlebotomist at door',
+    icon: Icons.location_on_rounded,
+    color: AppColors.amber,
+    route: '/web/labs',
+  ),
+  ActionItem(
+    title: 'Hospitals',
+    subtitle: 'Top hospitals nearby',
+    icon: Icons.local_hospital_rounded,
+    color: AppColors.pink,
+    route: '/web/hospitals',
+  ),
+  ActionItem(
+    title: 'Health Plans',
+    subtitle: 'For the whole family',
+    icon: Icons.verified_user_rounded,
+    color: AppColors.teal,
+    route: '/web/health-plans',
+  ),
+  ActionItem(
+    title: 'Ask Doctor',
+    subtitle: 'Free medical Q&A',
+    icon: Icons.forum_rounded,
+    color: AppColors.purple,
+    route: '/web/ask-doctor',
+  ),
+];
+
+const specialties = [
+  ActionItem(
+    title: 'Dermatologist',
+    subtitle: 'Skin, hair, nails',
+    icon: Icons.auto_awesome_rounded,
+    color: AppColors.teal,
+    route: '/web/doctors',
+  ),
+  ActionItem(
+    title: 'Pediatrician',
+    subtitle: 'Child care',
+    icon: Icons.child_care_rounded,
+    color: AppColors.green,
+    route: '/web/doctors',
+  ),
+  ActionItem(
+    title: 'Cardiologist',
+    subtitle: 'Heart care',
+    icon: Icons.monitor_heart_rounded,
+    color: AppColors.teal,
+    route: '/web/doctors',
+  ),
+  ActionItem(
+    title: 'Psychiatrist',
+    subtitle: 'Mental health',
+    icon: Icons.psychology_rounded,
+    color: AppColors.purple,
+    route: '/web/doctors',
+  ),
+  ActionItem(
+    title: 'Psychologist',
+    subtitle: 'Therapy',
+    icon: Icons.self_improvement_rounded,
+    color: AppColors.blue,
+    route: '/web/doctors',
+  ),
+  ActionItem(
+    title: 'Urologist',
+    subtitle: 'Kidney & urinary',
+    icon: Icons.water_drop_rounded,
+    color: AppColors.teal,
+    route: '/web/doctors',
+  ),
+  ActionItem(
+    title: 'General Physician',
+    subtitle: 'Everyday care',
+    icon: Icons.medical_services_rounded,
+    color: AppColors.green,
+    route: '/web/doctors',
+  ),
+  ActionItem(
+    title: 'Nutritionist',
+    subtitle: 'Diet plans',
+    icon: Icons.eco_rounded,
+    color: AppColors.green,
+    route: '/web/doctors',
+  ),
+  ActionItem(
+    title: 'Gastroenterologist',
+    subtitle: 'Stomach & liver',
+    icon: Icons.health_and_safety_rounded,
+    color: AppColors.teal,
+    route: '/web/doctors',
+  ),
+  ActionItem(
+    title: 'Gynecologist',
+    subtitle: 'Women health',
+    icon: Icons.child_care_rounded,
+    color: AppColors.teal,
+    route: '/web/doctors',
+  ),
+];
+
+const symptoms = [
+  ActionItem(
+    title: 'Fever',
+    subtitle: 'Temperature',
+    icon: Icons.thermostat_rounded,
+    color: AppColors.red,
+    route: '/ai-symptom-checker',
+  ),
+  ActionItem(
+    title: 'Pregnancy',
+    subtitle: 'Women health',
+    icon: Icons.pregnant_woman_rounded,
+    color: AppColors.pink,
+    route: '/ai-symptom-checker',
+  ),
+  ActionItem(
+    title: 'Anxiety',
+    subtitle: 'Mental health',
+    icon: Icons.psychology_rounded,
+    color: AppColors.purple,
+    route: '/ai-symptom-checker',
+  ),
+  ActionItem(
+    title: 'Hairfall',
+    subtitle: 'Skin care',
+    icon: Icons.water_drop_rounded,
+    color: AppColors.teal,
+    route: '/ai-symptom-checker',
+  ),
+  ActionItem(
+    title: 'High BP',
+    subtitle: 'Blood pressure',
+    icon: Icons.monitor_heart_rounded,
+    color: AppColors.red,
+    route: '/ai-symptom-checker',
+  ),
+  ActionItem(
+    title: 'Migraine',
+    subtitle: 'Headache',
+    icon: Icons.sick_rounded,
+    color: AppColors.blue,
+    route: '/ai-symptom-checker',
+  ),
+  ActionItem(
+    title: 'Dengue',
+    subtitle: 'Fever & platelets',
+    icon: Icons.bug_report_rounded,
+    color: AppColors.amber,
+    route: '/ai-symptom-checker',
+  ),
+  ActionItem(
+    title: 'Typhoid',
+    subtitle: 'Infection',
+    icon: Icons.coronavirus_rounded,
+    color: AppColors.red,
+    route: '/ai-symptom-checker',
+  ),
+  ActionItem(
+    title: 'Gastritis',
+    subtitle: 'Stomach pain',
+    icon: Icons.local_dining_rounded,
+    color: AppColors.amber,
+    route: '/ai-symptom-checker',
+  ),
+  ActionItem(
+    title: 'Diabetes',
+    subtitle: 'Sugar care',
+    icon: Icons.bloodtype_rounded,
+    color: AppColors.blue,
+    route: '/ai-symptom-checker',
+  ),
+];
+
+const doctors = [
+  Doctor(
+    name: 'Dr. Ayesha Khan',
+    specialty: 'Dermatologist',
+    city: 'Lahore',
+    hospital: 'SkinCare Clinic, Gulberg',
+    experience: 12,
+    fee: 2200,
+    onlineFee: 1500,
+    rating: 4.9,
+    satisfaction: 98,
+    available: true,
+  ),
+  Doctor(
+    name: 'Dr. Bilal Ahmed',
+    specialty: 'Cardiologist',
+    city: 'Karachi',
+    hospital: 'Liaquat National Hospital',
+    experience: 18,
+    fee: 3000,
+    onlineFee: 2000,
+    rating: 4.8,
+    satisfaction: 96,
+    available: true,
+  ),
+  Doctor(
+    name: 'Dr. Sara Iqbal',
+    specialty: 'Pediatrician',
+    city: 'Islamabad',
+    hospital: 'Shifa City Hospital',
+    experience: 9,
+    fee: 1800,
+    onlineFee: 1000,
+    rating: 4.9,
+    satisfaction: 99,
+    available: true,
+  ),
+  Doctor(
+    name: 'Dr. Usman Raza',
+    specialty: 'Psychiatrist',
+    city: 'Multan',
+    hospital: 'MindCare Center',
+    experience: 14,
+    fee: 2500,
+    onlineFee: 1800,
+    rating: 4.7,
+    satisfaction: 94,
+    available: false,
+  ),
+];
+
+const healthPackages = [
+  ActionItem(
+    title: 'Comprehensive Wellness',
+    subtitle: '42 tests - PKR 8,499',
+    icon: Icons.fact_check_rounded,
+    color: AppColors.teal,
+    route: '/web/labs',
+  ),
+  ActionItem(
+    title: 'Diabetes Care Profile',
+    subtitle: '12 tests - PKR 3,200',
+    icon: Icons.bloodtype_rounded,
+    color: AppColors.blue,
+    route: '/web/labs',
+  ),
+  ActionItem(
+    title: 'Pre-Marital Screening',
+    subtitle: '18 tests - PKR 5,999',
+    icon: Icons.favorite_rounded,
+    color: AppColors.pink,
+    route: '/web/labs',
+  ),
+];

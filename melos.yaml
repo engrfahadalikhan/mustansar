@@ -1,0 +1,20 @@
+﻿name: telemedicine_system
+
+packages:
+  - .
+  - apps/**
+  - packages/**
+
+scripts:
+  bootstrap:
+    run: melos bootstrap
+    description: Link local packages and fetch dependencies.
+  analyze:
+    run: melos exec -- flutter analyze
+    description: Analyze every Flutter package/app in the monorepo.
+  test:
+    run: melos exec --dir-exists=test -- flutter test
+    description: Run tests for packages/apps that contain a test directory.
+  format:
+    run: melos exec -- dart format .
+    description: Format all Dart packages/apps.
