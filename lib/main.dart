@@ -9,6 +9,44 @@ const kAppShortName = 'Pakistan Telehealth';
 const kAppOwner = 'Dr. Jalil Khan';
 const kAppTagline = 'Crystal-clear digital healthcare for Pakistan';
 
+enum AppLanguage { english, urdu }
+
+enum AppThemeVariant { crystal, ocean, emerald }
+
+class AppSettings extends ChangeNotifier {
+  AppLanguage language = AppLanguage.english;
+  AppThemeVariant theme = AppThemeVariant.crystal;
+
+  bool get isUrdu => language == AppLanguage.urdu;
+  TextDirection get textDirection =>
+      isUrdu ? TextDirection.rtl : TextDirection.ltr;
+
+  void setLanguage(AppLanguage value) {
+    if (language == value) return;
+    language = value;
+    notifyListeners();
+  }
+
+  void setTheme(AppThemeVariant value) {
+    if (theme == value) return;
+    theme = value;
+    notifyListeners();
+  }
+}
+
+final appSettings = AppSettings();
+
+class AppSettingsScope extends InheritedNotifier<AppSettings> {
+  AppSettingsScope({super.key, required super.child})
+    : super(notifier: appSettings);
+
+  static AppSettings? maybeOf(BuildContext context) {
+    return context
+        .dependOnInheritedWidgetOfExactType<AppSettingsScope>()
+        ?.notifier;
+  }
+}
+
 void main() {
   runApp(const MyApp());
 }
@@ -18,127 +56,158 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: kAppName,
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        fontFamily: 'Segoe UI',
-        fontFamilyFallback: const ['Inter', 'Roboto', 'Arial'],
-        scaffoldBackgroundColor: AppColors.bg,
-        textTheme: const TextTheme(
-          displayLarge: TextStyle(
-            color: AppColors.ink,
-            fontWeight: FontWeight.w900,
-            letterSpacing: .1,
-          ),
-          headlineMedium: TextStyle(
-            color: AppColors.ink,
-            fontWeight: FontWeight.w900,
-            letterSpacing: .1,
-          ),
-          titleLarge: TextStyle(
-            color: AppColors.ink,
-            fontWeight: FontWeight.w900,
-            letterSpacing: .1,
-          ),
-          titleMedium: TextStyle(
-            color: AppColors.ink,
-            fontWeight: FontWeight.w800,
-          ),
-          bodyMedium: TextStyle(color: AppColors.muted, height: 1.45),
-        ),
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: AppColors.teal,
-          brightness: Brightness.light,
-          primary: AppColors.teal,
-          secondary: AppColors.sapphire,
-          tertiary: AppColors.iris,
-          surface: AppColors.surface,
-        ),
-        cardTheme: CardThemeData(
-          color: AppColors.crystal,
-          elevation: 8,
-          shadowColor: AppColors.shadow,
-          surfaceTintColor: Colors.transparent,
-          margin: EdgeInsets.zero,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-            side: const BorderSide(color: AppColors.crystalEdge),
-          ),
-        ),
-        filledButtonTheme: FilledButtonThemeData(
-          style: FilledButton.styleFrom(
-            backgroundColor: AppColors.teal,
-            foregroundColor: Colors.white,
-            elevation: 0,
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-            textStyle: const TextStyle(fontWeight: FontWeight.w800),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
+    return AppSettingsScope(
+      child: AnimatedBuilder(
+        animation: appSettings,
+        builder: (context, _) {
+          return MaterialApp(
+            title: kAppName,
+            debugShowCheckedModeBanner: false,
+            theme: _themeFor(appSettings.theme),
+            builder: (context, child) => Directionality(
+              textDirection: appSettings.textDirection,
+              child: child ?? const SizedBox.shrink(),
             ),
-          ),
+            initialRoute: appInitialRoute(),
+            onGenerateRoute: AppRouter.generate,
+          );
+        },
+      ),
+    );
+  }
+
+  ThemeData _themeFor(AppThemeVariant variant) {
+    final (primary, secondary, tertiary, bg) = switch (variant) {
+      AppThemeVariant.crystal => (
+        AppColors.teal,
+        AppColors.sapphire,
+        AppColors.iris,
+        AppColors.bg,
+      ),
+      AppThemeVariant.ocean => (
+        AppColors.sapphire,
+        AppColors.aqua,
+        AppColors.teal,
+        const Color(0xFFEDF8FF),
+      ),
+      AppThemeVariant.emerald => (
+        AppColors.green,
+        AppColors.teal,
+        AppColors.sapphire,
+        const Color(0xFFF0FFF8),
+      ),
+    };
+    return ThemeData(
+      useMaterial3: true,
+      fontFamily: 'Segoe UI',
+      fontFamilyFallback: const ['Inter', 'Roboto', 'Arial'],
+      scaffoldBackgroundColor: bg,
+      textTheme: const TextTheme(
+        displayLarge: TextStyle(
+          color: AppColors.ink,
+          fontWeight: FontWeight.w900,
+          letterSpacing: .1,
         ),
-        outlinedButtonTheme: OutlinedButtonThemeData(
-          style: OutlinedButton.styleFrom(
-            foregroundColor: AppColors.tealDark,
-            side: const BorderSide(color: AppColors.borderStrong),
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-            textStyle: const TextStyle(fontWeight: FontWeight.w800),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-          ),
+        headlineMedium: TextStyle(
+          color: AppColors.ink,
+          fontWeight: FontWeight.w900,
+          letterSpacing: .1,
         ),
-        textButtonTheme: TextButtonThemeData(
-          style: TextButton.styleFrom(
-            foregroundColor: AppColors.navy,
-            textStyle: const TextStyle(fontWeight: FontWeight.w700),
-          ),
+        titleLarge: TextStyle(
+          color: AppColors.ink,
+          fontWeight: FontWeight.w900,
+          letterSpacing: .1,
         ),
-        chipTheme: ChipThemeData(
-          backgroundColor: AppColors.surfaceWarm,
-          selectedColor: AppColors.mint,
-          side: const BorderSide(color: AppColors.border),
-          labelStyle: const TextStyle(
-            color: AppColors.ink,
-            fontWeight: FontWeight.w700,
-          ),
+        titleMedium: TextStyle(
+          color: AppColors.ink,
+          fontWeight: FontWeight.w800,
+        ),
+        bodyMedium: TextStyle(color: AppColors.muted, height: 1.45),
+      ),
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: primary,
+        brightness: Brightness.light,
+        primary: primary,
+        secondary: secondary,
+        tertiary: tertiary,
+        surface: AppColors.surface,
+      ),
+      cardTheme: CardThemeData(
+        color: AppColors.crystal,
+        elevation: 8,
+        shadowColor: AppColors.shadow,
+        surfaceTintColor: Colors.transparent,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+          side: const BorderSide(color: AppColors.crystalEdge),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: primary,
+          foregroundColor: Colors.white,
+          elevation: 0,
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+          textStyle: const TextStyle(fontWeight: FontWeight.w800),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
-        navigationBarTheme: NavigationBarThemeData(
-          backgroundColor: AppColors.surface,
-          indicatorColor: AppColors.mint,
-          labelTextStyle: WidgetStateProperty.all(
-            const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
-          ),
-          iconTheme: WidgetStateProperty.resolveWith(
-            (states) => IconThemeData(
-              color: states.contains(WidgetState.selected)
-                  ? AppColors.tealDark
-                  : AppColors.muted,
-            ),
-          ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: primary,
+          side: const BorderSide(color: AppColors.borderStrong),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+          textStyle: const TextStyle(fontWeight: FontWeight.w800),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
-        inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: AppColors.surfaceWarm,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-            borderSide: BorderSide.none,
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-            borderSide: const BorderSide(color: AppColors.border),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-            borderSide: const BorderSide(color: AppColors.sapphire, width: 1.5),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.navy,
+          textStyle: const TextStyle(fontWeight: FontWeight.w700),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: AppColors.surfaceWarm,
+        selectedColor: AppColors.mint,
+        side: const BorderSide(color: AppColors.border),
+        labelStyle: const TextStyle(
+          color: AppColors.ink,
+          fontWeight: FontWeight.w700,
+        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: AppColors.surface,
+        indicatorColor: AppColors.mint,
+        labelTextStyle: WidgetStateProperty.all(
+          const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+        ),
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(
+            color: states.contains(WidgetState.selected)
+                ? AppColors.tealDark
+                : AppColors.muted,
           ),
         ),
       ),
-      initialRoute: appInitialRoute(),
-      onGenerateRoute: AppRouter.generate,
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: AppColors.surfaceWarm,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: BorderSide.none,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: const BorderSide(color: AppColors.border),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: BorderSide(color: secondary, width: 1.5),
+        ),
+      ),
     );
   }
 }
@@ -178,6 +247,158 @@ class AppColors {
   static const crystalEdge = Color(0xB8FFFFFF);
   static const crystalTint = Color(0x66DFF8FF);
   static const shadow = Color(0x2B2F80ED);
+}
+
+extension AppLanguageText on BuildContext {
+  String tr(String value) {
+    final settings = AppSettingsScope.maybeOf(this) ?? appSettings;
+    return AppText.tr(value, language: settings.language);
+  }
+
+  bool get isUrdu => (AppSettingsScope.maybeOf(this) ?? appSettings).isUrdu;
+}
+
+class AppText {
+  static String tr(String value, {AppLanguage? language}) {
+    if ((language ?? appSettings.language) != AppLanguage.urdu) return value;
+    return _urdu[value] ?? value;
+  }
+
+  static const Map<String, String> _urdu = {
+    kAppName: 'پاکستان ٹیلی ہیلتھ سپر ایپ',
+    kAppShortName: 'پاکستان ٹیلی ہیلتھ',
+    kAppOwner: 'ڈاکٹر جلیل خان',
+    kAppTagline: 'پاکستان کے لیے شفاف ڈیجیٹل صحت',
+    'Find Doctors': 'ڈاکٹر تلاش کریں',
+    'Hospitals': 'ہسپتال',
+    'Labs': 'لیب',
+    'Medicines': 'ادویات',
+    'Health Hub': 'ہیلتھ ہب',
+    'Health Plans': 'ہیلتھ پلانز',
+    'Ask Doctor': 'ڈاکٹر سے پوچھیں',
+    'Corporate': 'کارپوریٹ',
+    'Open App': 'ایپ کھولیں',
+    'Doctor App': 'ڈاکٹر ایپ',
+    'Join as Doctor': 'ڈاکٹر کے طور پر شامل ہوں',
+    'Patients': 'مریض',
+    'Enterprise': 'ادارہ',
+    'Apps': 'ایپس',
+    'Online Reports': 'آن لائن رپورٹس',
+    'Admin': 'ایڈمن',
+    'Mobile App': 'موبائل ایپ',
+    'Founded for Dr. Jalil Khan': 'ڈاکٹر جلیل خان کے لیے تیار کردہ',
+    'AI research and clinical intelligence': 'اے آئی تحقیق اور کلینیکل ذہانت',
+    'A crystal-clear healthcare super app for Pakistan with verified doctors, diagnostics, medicines, patient records, and AI-assisted care guidance.':
+        'پاکستان کے لیے شفاف ہیلتھ کیئر سپر ایپ، جس میں تصدیق شدہ ڈاکٹرز، تشخیص، ادویات، مریض ریکارڈز اور اے آئی معاون رہنمائی شامل ہے۔',
+    'Quick actions': 'فوری سہولتیں',
+    'Everything from video consults to diagnostics and family plans.':
+        'ویڈیو مشاورت، تشخیص اور فیملی پلانز سب ایک جگہ۔',
+    'Find by specialty': 'تخصص کے مطابق تلاش',
+    'Top specialties consulted across Pakistan.':
+        'پاکستان بھر میں زیادہ استعمال ہونے والے تخصصات۔',
+    'See all': 'سب دیکھیں',
+    'Browse by symptom or condition': 'علامت یا کیفیت کے مطابق تلاش',
+    'Get matched to the right specialist or start with AI guidance.':
+        'درست ماہر سے ملیں یا اے آئی رہنمائی سے آغاز کریں۔',
+    'Popular health packages': 'مقبول ہیلتھ پیکجز',
+    'Crystal-clear diagnostic packages with home sample and branch visit options.':
+        'ہوم سیمپل اور برانچ وزٹ کے ساتھ شفاف تشخیصی پیکجز۔',
+    'Open the complete platform': 'مکمل پلیٹ فارم کھولیں',
+    'Switch between patient, doctor, operations, and enterprise modules.':
+        'مریض، ڈاکٹر، آپریشنز اور ادارہ جاتی ماڈیولز کے درمیان سوئچ کریں۔',
+    'Patient Mobile App': 'مریض موبائل ایپ',
+    'Bookings, records, AI, Urdu': 'بکنگ، ریکارڈ، اے آئی، اردو',
+    'Doctor Console': 'ڈاکٹر کنسول',
+    'Schedule, eRx, chat, earnings': 'شیڈول، ای نسخہ، چیٹ، آمدنی',
+    'Operations Admin': 'آپریشنز ایڈمن',
+    'Users, orders, payments, catalog': 'صارفین، آرڈرز، ادائیگیاں، کیٹلاگ',
+    'Enterprise HIS': 'ادارہ جاتی ایچ آئی ایس',
+    'HIS, LIS, RIS, PIS, billing, AI':
+        'ایچ آئی ایس، ایل آئی ایس، آر آئی ایس، پی آئی ایس، بلنگ، اے آئی',
+    'City': 'شہر',
+    'Search': 'تلاش',
+    'Doctor, specialty, symptom, hospital, test or medicine':
+        'ڈاکٹر، تخصص، علامت، ہسپتال، ٹیسٹ یا دوا',
+    'Popular:': 'مقبول:',
+    'AI care signal': 'اے آئی کیئر سگنل',
+    'Research dashboard by Dr. Jalil Khan': 'ڈاکٹر جلیل خان کا ریسرچ ڈیش بورڈ',
+    'Live model': 'لائیو ماڈل',
+    'eRx ready': 'ای نسخہ تیار',
+    'Report QR verified': 'رپورٹ کیو آر تصدیق شدہ',
+    'HL7 stream OK': 'ایچ ایل 7 اسٹریم درست',
+    'AI next-best clinical action': 'اے آئی اگلا بہترین کلینیکل عمل',
+    '184 diabetic patients are overdue for HbA1c. Recommend a guided reminder and lab booking bundle.':
+        '184 ذیابیطس مریضوں کا HbA1c باقی ہے۔ رہنمائی شدہ یاد دہانی اور لیب بکنگ بنڈل تجویز کریں۔',
+    'Verified doctors': 'تصدیق شدہ ڈاکٹرز',
+    'Lab & imaging tests': 'لیب اور امیجنگ ٹیسٹ',
+    'Patients served': 'مریضوں کو سہولت',
+    'Average rating': 'اوسط ریٹنگ',
+    'Choose Language': 'زبان منتخب کریں',
+    'Choose your language': 'اپنی زبان منتخب کریں',
+    'Language': 'زبان',
+    'English': 'English',
+    'Urdu': 'اردو',
+    'Continue in English': 'انگریزی میں جاری رکھیں',
+    'Urdu interface and AI questionnaire': 'اردو انٹرفیس اور اے آئی سوالنامہ',
+    'Appearance': 'ظاہری انداز',
+    'Crystal': 'کرسٹل',
+    'Ocean': 'اوشن',
+    'Emerald': 'ایمرلڈ',
+    'Blue clinical workspace': 'نیلا کلینیکل ورک اسپیس',
+    'Green care and wellness mode': 'سبز کیئر اور ویلنس موڈ',
+    'Apply': 'لاگو کریں',
+    'Book Now': 'ابھی بک کریں',
+    'Home sample': 'گھر سے سیمپل',
+    'Login': 'لاگ ان',
+    'Welcome back': 'خوش آمدید',
+    'Login with phone OTP to manage appointments, reports, prescriptions, and family members.':
+        'اپائنٹمنٹس، رپورٹس، نسخے اور فیملی ممبرز کے لیے فون او ٹی پی سے لاگ ان کریں۔',
+    'Send OTP': 'او ٹی پی بھیجیں',
+    'Continue as guest': 'مہمان کے طور پر جاری رکھیں',
+    'Verify OTP': 'او ٹی پی تصدیق کریں',
+    'Enter the 6-digit code sent to your phone.':
+        'اپنے فون پر بھیجا گیا 6 ہندسوں کا کوڈ درج کریں۔',
+    'Verify & Continue': 'تصدیق کر کے جاری رکھیں',
+    'Resend code': 'کوڈ دوبارہ بھیجیں',
+    'Profile Setup': 'پروفائل سیٹ اپ',
+    'Complete your profile': 'اپنی پروفائل مکمل کریں',
+    'Add Dependent': 'زیر کفالت فرد شامل کریں',
+    'Add a family member': 'فیملی ممبر شامل کریں',
+    'Full name': 'پورا نام',
+    'Dependent name': 'زیر کفالت فرد کا نام',
+    'CNIC / Passport optional': 'شناختی کارڈ / پاسپورٹ اختیاری',
+    'Age': 'عمر',
+    'Create Profile': 'پروفائل بنائیں',
+    'Save Dependent': 'محفوظ کریں',
+    'Home': 'ہوم',
+    'Appointments': 'اپائنٹمنٹس',
+    'Records': 'ریکارڈز',
+    'Wallet': 'والٹ',
+    'Welcome, Muhammad Ali': 'خوش آمدید، محمد علی',
+    'Pakistan Telehealth is ready for your next care step.':
+        'پاکستان ٹیلی ہیلتھ آپ کے اگلے علاجی قدم کے لیے تیار ہے۔',
+    'Search doctors, specialties, tests, medicines...':
+        'ڈاکٹرز، تخصصات، ٹیسٹ، ادویات تلاش کریں...',
+    'Not for Emergencies': 'ایمرجنسی کے لیے نہیں',
+    'For medical emergencies, call 1122 immediately':
+        'طبی ایمرجنسی میں فوراً 1122 پر کال کریں',
+    'Quick Actions': 'فوری سہولتیں',
+    'Find Doctor': 'ڈاکٹر تلاش کریں',
+    'Verified providers': 'تصدیق شدہ فراہم کنندگان',
+    'Upcoming & past': 'آئندہ اور سابقہ',
+    'Lab Tests': 'لیب ٹیسٹ',
+    'Pharmacy': 'فارمیسی',
+    'Reports & eRx': 'رپورٹس اور ای نسخہ',
+    'Balance & payments': 'بیلنس اور ادائیگیاں',
+    'Emergency': 'ایمرجنسی',
+    '1122 shortcut': '1122 شارٹ کٹ',
+    'AI Symptom': 'اے آئی علامت',
+    'Guided check': 'رہنمائی شدہ چیک',
+    'Pakistan Telehealth Insights': 'پاکستان ٹیلی ہیلتھ انسائٹس',
+    'Public Web': 'پبلک ویب',
+    'Care Console': 'کیئر کنسول',
+    'Jalil Intelligence': 'جلیل انٹیلیجنس',
+  };
 }
 
 class CrystalPanel extends StatelessWidget {
@@ -1000,7 +1221,7 @@ class BrandMark extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  kAppShortName,
+                  context.tr(kAppShortName),
                   style: TextStyle(
                     color: light ? Colors.white : AppColors.ink,
                     fontWeight: FontWeight.w900,
@@ -1011,7 +1232,7 @@ class BrandMark extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 Text(
-                  kAppOwner,
+                  context.tr(kAppOwner),
                   style: TextStyle(
                     color: light ? Colors.white70 : AppColors.tealDark,
                     fontWeight: FontWeight.w800,
@@ -1053,7 +1274,9 @@ class AppButton extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         if (icon != null) ...[Icon(icon, size: 18), const SizedBox(width: 8)],
-        Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
+        Flexible(
+          child: Text(context.tr(label), overflow: TextOverflow.ellipsis),
+        ),
       ],
     );
     final handler = onTap ?? (route == null ? null : () => go(context, route!));
@@ -1140,7 +1363,7 @@ class PageSection extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        title,
+                        context.tr(title),
                         style: const TextStyle(
                           fontSize: 25,
                           fontWeight: FontWeight.w800,
@@ -1150,7 +1373,7 @@ class PageSection extends StatelessWidget {
                       if (subtitle != null) ...[
                         const SizedBox(height: 5),
                         Text(
-                          subtitle!,
+                          context.tr(subtitle!),
                           style: const TextStyle(color: AppColors.muted),
                         ),
                       ],
@@ -1183,7 +1406,8 @@ class FeatureCard extends StatelessWidget {
       padding: EdgeInsets.all(dense ? 14 : 20),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final tight = constraints.maxHeight < 125;
+          final tight =
+              constraints.maxHeight < 165 || constraints.maxWidth < 175;
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.center,
@@ -1195,7 +1419,7 @@ class FeatureCard extends StatelessWidget {
               ),
               SizedBox(height: tight ? 8 : 14),
               Text(
-                item.title,
+                context.tr(item.title),
                 style: TextStyle(
                   fontWeight: FontWeight.w900,
                   fontSize: tight ? 13 : (dense ? 14 : 17),
@@ -1207,7 +1431,7 @@ class FeatureCard extends StatelessWidget {
               if (!tight) ...[
                 const SizedBox(height: 7),
                 Text(
-                  item.subtitle,
+                  context.tr(item.subtitle),
                   style: const TextStyle(
                     color: AppColors.muted,
                     fontSize: 13,
@@ -1301,12 +1525,17 @@ class Pill extends StatelessWidget {
             Icon(icon, color: color, size: 14),
             const SizedBox(width: 5),
           ],
-          Text(
-            label,
-            style: TextStyle(
-              color: color,
-              fontSize: 12,
-              fontWeight: FontWeight.w800,
+          Flexible(
+            child: Text(
+              context.tr(label),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              softWrap: false,
+              style: TextStyle(
+                color: color,
+                fontSize: 12,
+                fontWeight: FontWeight.w800,
+              ),
             ),
           ),
         ],
@@ -1338,37 +1567,44 @@ class StatCard extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final tight = constraints.maxHeight < 175;
+          final tight =
+              constraints.maxHeight < 175 || constraints.maxWidth < 220;
+          final veryTight = constraints.maxHeight < 130;
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              IconBubble(icon: icon, color: color, size: tight ? 36 : 42),
-              SizedBox(height: tight ? 10 : 14),
+              IconBubble(
+                icon: icon,
+                color: color,
+                size: veryTight ? 30 : (tight ? 36 : 42),
+              ),
+              SizedBox(height: veryTight ? 6 : (tight ? 10 : 14)),
               Text(
                 value,
                 style: TextStyle(
-                  fontSize: tight ? 22 : 25,
+                  fontSize: veryTight ? 20 : (tight ? 22 : 25),
                   fontWeight: FontWeight.w900,
                   color: AppColors.ink,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              SizedBox(height: tight ? 5 : 8),
+              SizedBox(height: veryTight ? 3 : (tight ? 5 : 8)),
               Text(
-                label,
-                style: const TextStyle(
+                context.tr(label),
+                style: TextStyle(
                   color: AppColors.muted,
                   fontWeight: FontWeight.w700,
+                  fontSize: veryTight ? 12 : 14,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              if (change != null) ...[
+              if (change != null && !veryTight) ...[
                 SizedBox(height: tight ? 6 : 14),
                 Text(
-                  change!,
+                  context.tr(change!),
                   style: const TextStyle(
                     color: AppColors.green,
                     fontWeight: FontWeight.w800,
@@ -1453,19 +1689,19 @@ class WebNavBar extends StatelessWidget {
                             children: [
                               for (final item in nav)
                                 ListTile(
-                                  title: Text(item.$1),
+                                  title: Text(context.tr(item.$1)),
                                   onTap: () => go(context, item.$2),
                                 ),
                               ListTile(
-                                title: const Text('Open App'),
+                                title: Text(context.tr('Open App')),
                                 onTap: () => go(context, '/home'),
                               ),
                               ListTile(
-                                title: const Text('Doctor App'),
+                                title: Text(context.tr('Doctor App')),
                                 onTap: () => go(context, '/doctor/dashboard'),
                               ),
                               ListTile(
-                                title: const Text('Join as Doctor'),
+                                title: Text(context.tr('Join as Doctor')),
                                 onTap: () => go(context, '/web/join-doctor'),
                               ),
                             ],
@@ -1492,7 +1728,7 @@ class WebNavBar extends StatelessWidget {
                         for (final item in nav)
                           TextButton(
                             onPressed: () => go(context, item.$2),
-                            child: Text(item.$1),
+                            child: Text(context.tr(item.$1)),
                           ),
                       ],
                     ),
@@ -1500,15 +1736,15 @@ class WebNavBar extends StatelessWidget {
                   TextButton.icon(
                     onPressed: () => go(context, '/language'),
                     icon: const Icon(Icons.language_rounded, size: 18),
-                    label: const Text('EN'),
+                    label: Text(context.isUrdu ? 'اردو' : 'EN'),
                   ),
                   TextButton(
                     onPressed: () => go(context, '/home'),
-                    child: const Text('Open App'),
+                    child: Text(context.tr('Open App')),
                   ),
                   TextButton(
                     onPressed: () => go(context, '/doctor/dashboard'),
-                    child: const Text('Doctor App'),
+                    child: Text(context.tr('Doctor App')),
                   ),
                   const SizedBox(width: 8),
                   AppButton(label: 'Join as Doctor', route: '/web/join-doctor'),
@@ -1574,7 +1810,7 @@ class WebFooter extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            title,
+            context.tr(title),
             style: const TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.w800,
@@ -1589,7 +1825,7 @@ class WebFooter extends StatelessWidget {
                 alignment: Alignment.centerLeft,
               ),
               onPressed: () => go(context, link.$2),
-              child: Text(link.$1),
+              child: Text(context.tr(link.$1)),
             ),
         ],
       ),
@@ -1646,7 +1882,7 @@ class WebHomeScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 28),
                           Text(
-                            kAppName,
+                            context.tr(kAppName),
                             style: TextStyle(
                               fontSize: wide ? 48 : 34,
                               height: 1.14,
@@ -1655,9 +1891,11 @@ class WebHomeScreen extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 18),
-                          const Text(
-                            'A crystal-clear healthcare super app for Pakistan with verified doctors, diagnostics, medicines, patient records, and AI-assisted care guidance.',
-                            style: TextStyle(
+                          Text(
+                            context.tr(
+                              'A crystal-clear healthcare super app for Pakistan with verified doctors, diagnostics, medicines, patient records, and AI-assisted care guidance.',
+                            ),
+                            style: const TextStyle(
                               fontSize: 17,
                               color: AppColors.muted,
                               height: 1.55,
@@ -1806,9 +2044,9 @@ class HeroSearchCard extends StatelessWidget {
             child: DropdownButtonFormField<String>(
               isExpanded: true,
               initialValue: 'Lahore',
-              decoration: const InputDecoration(
-                prefixIcon: Icon(Icons.location_on_outlined),
-                hintText: 'City',
+              decoration: InputDecoration(
+                prefixIcon: const Icon(Icons.location_on_outlined),
+                hintText: context.tr('City'),
               ),
               items: [
                 for (final city in cities)
@@ -1818,10 +2056,11 @@ class HeroSearchCard extends StatelessWidget {
             ),
           );
           final searchField = TextFormField(
-            decoration: const InputDecoration(
-              prefixIcon: Icon(Icons.search_rounded),
-              hintText:
-                  'Doctor, specialty, symptom, hospital, test or medicine',
+            decoration: InputDecoration(
+              prefixIcon: const Icon(Icons.search_rounded),
+              hintText: context.tr(
+                'Doctor, specialty, symptom, hospital, test or medicine',
+              ),
             ),
           );
           final button = SizedBox(
@@ -1859,8 +2098,8 @@ class HeroSearchCard extends StatelessWidget {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    const Text(
-                      'Popular:',
+                    Text(
+                      context.tr('Popular:'),
                       style: TextStyle(
                         color: AppColors.muted,
                         fontWeight: FontWeight.w700,
@@ -1900,17 +2139,17 @@ class HeroPreviewPanel extends StatelessWidget {
                 color: AppColors.iris,
               ),
               const SizedBox(width: 12),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'AI care signal',
-                      style: TextStyle(fontWeight: FontWeight.w900),
+                      context.tr('AI care signal'),
+                      style: const TextStyle(fontWeight: FontWeight.w900),
                     ),
                     Text(
-                      'Research dashboard by Dr. Jalil Khan',
-                      style: TextStyle(color: AppColors.muted),
+                      context.tr('Research dashboard by Dr. Jalil Khan'),
+                      style: const TextStyle(color: AppColors.muted),
                     ),
                   ],
                 ),
@@ -1950,17 +2189,19 @@ class HeroPreviewPanel extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
               border: Border.all(color: Colors.white.withAlpha(190)),
             ),
-            child: const Column(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'AI next-best clinical action',
-                  style: TextStyle(fontWeight: FontWeight.w900),
+                  context.tr('AI next-best clinical action'),
+                  style: const TextStyle(fontWeight: FontWeight.w900),
                 ),
-                SizedBox(height: 7),
+                const SizedBox(height: 7),
                 Text(
-                  '184 diabetic patients are overdue for HbA1c. Recommend a guided reminder and lab booking bundle.',
-                  style: TextStyle(color: AppColors.muted, height: 1.4),
+                  context.tr(
+                    '184 diabetic patients are overdue for HbA1c. Recommend a guided reminder and lab booking bundle.',
+                  ),
+                  style: const TextStyle(color: AppColors.muted, height: 1.4),
                 ),
               ],
             ),
@@ -1988,7 +2229,7 @@ class SymptomTile extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              item.title,
+              context.tr(item.title),
               style: const TextStyle(
                 fontWeight: FontWeight.w900,
                 color: AppColors.ink,
@@ -2044,7 +2285,7 @@ class TrustStrip extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      stat.$2,
+                      context.tr(stat.$2),
                       style: const TextStyle(color: Colors.white70),
                     ),
                   ],
@@ -2064,30 +2305,39 @@ class PackageCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                IconBubble(icon: item.icon, color: item.color),
-                const Spacer(),
-                const Pill('Home sample', color: AppColors.amber),
-              ],
+    return CrystalPanel(
+      accent: item.color,
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              IconBubble(icon: item.icon, color: item.color),
+              const Spacer(),
+              const Pill('Home sample', color: AppColors.amber),
+            ],
+          ),
+          const Spacer(),
+          Text(
+            context.tr(item.title),
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: 7),
+          Text(
+            context.tr(item.subtitle),
+            style: const TextStyle(
+              color: AppColors.muted,
+              fontWeight: FontWeight.w600,
             ),
-            const Spacer(),
-            Text(
-              item.title,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
-            ),
-            const SizedBox(height: 7),
-            Text(item.subtitle, style: const TextStyle(color: AppColors.muted)),
-            const SizedBox(height: 14),
-            AppButton(label: 'Book Now', route: item.route),
-          ],
-        ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: 14),
+          AppButton(label: 'Book Now', route: item.route),
+        ],
       ),
     );
   }
@@ -2124,7 +2374,7 @@ class WebDoctorsScreen extends StatelessWidget {
             const SizedBox(height: 18),
             ResponsiveGrid(
               minItemWidth: 360,
-              aspectRatio: 1.55,
+              aspectRatio: 1.05,
               children: [
                 for (final doctor in doctors) DoctorCard(doctor: doctor),
               ],
@@ -2145,99 +2395,122 @@ class DoctorCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final tight =
+              compact ||
+              constraints.maxHeight < 270 ||
+              constraints.maxWidth < 340;
+          return Padding(
+            padding: EdgeInsets.all(tight ? 14 : 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CircleAvatar(
-                  radius: compact ? 24 : 30,
-                  backgroundColor: AppColors.teal.withAlpha(32),
-                  child: Text(
-                    doctor.name.split(' ').last.characters.first,
-                    style: const TextStyle(
-                      color: AppColors.teal,
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        doctor.name,
+                Row(
+                  children: [
+                    CircleAvatar(
+                      radius: tight ? 24 : 30,
+                      backgroundColor: AppColors.teal.withAlpha(32),
+                      child: Text(
+                        doctor.name.split(' ').last.characters.first,
                         style: const TextStyle(
+                          color: AppColors.teal,
                           fontWeight: FontWeight.w900,
-                          color: AppColors.ink,
                         ),
                       ),
-                      Text(
-                        '${doctor.specialty} - ${doctor.experience} yrs exp',
-                        style: const TextStyle(
-                          color: AppColors.muted,
-                          fontSize: 13,
-                        ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            doctor.name,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w900,
+                              color: AppColors.ink,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          Text(
+                            '${doctor.specialty} - ${doctor.experience} yrs exp',
+                            style: const TextStyle(
+                              color: AppColors.muted,
+                              fontSize: 13,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
+                    Icon(
+                      doctor.available
+                          ? Icons.wifi_rounded
+                          : Icons.schedule_rounded,
+                      color: doctor.available
+                          ? AppColors.green
+                          : AppColors.amber,
+                    ),
+                  ],
+                ),
+                SizedBox(height: tight ? 10 : 14),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    Pill(
+                      tight ? '${doctor.rating}' : '${doctor.rating} rating',
+                      color: AppColors.amber,
+                      icon: Icons.star_rounded,
+                    ),
+                    if (!tight)
+                      Pill(
+                        '${doctor.satisfaction}% satisfied',
+                        color: AppColors.green,
+                        icon: Icons.thumb_up_rounded,
+                      ),
+                    Pill(
+                      tight ? 'PMDC' : 'PMDC verified',
+                      color: AppColors.blue,
+                      icon: Icons.verified_rounded,
+                    ),
+                  ],
+                ),
+                if (!tight) ...[
+                  const SizedBox(height: 14),
+                  Text(
+                    doctor.hospital,
+                    style: const TextStyle(color: AppColors.muted),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                ),
-                Icon(
-                  doctor.available
-                      ? Icons.wifi_rounded
-                      : Icons.schedule_rounded,
-                  color: doctor.available ? AppColors.green : AppColors.amber,
-                ),
-              ],
-            ),
-            const SizedBox(height: 14),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                Pill(
-                  '${doctor.rating} rating',
-                  color: AppColors.amber,
-                  icon: Icons.star_rounded,
-                ),
-                Pill(
-                  '${doctor.satisfaction}% satisfied',
-                  color: AppColors.green,
-                  icon: Icons.thumb_up_rounded,
-                ),
-                Pill(
-                  'PMDC verified',
-                  color: AppColors.blue,
-                  icon: Icons.verified_rounded,
+                ],
+                SizedBox(height: tight ? 10 : 14),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        tight
+                            ? 'Clinic PKR ${doctor.fee} | Video PKR ${doctor.onlineFee}'
+                            : 'Clinic PKR ${doctor.fee}\nVideo PKR ${doctor.onlineFee}',
+                        style: const TextStyle(fontWeight: FontWeight.w800),
+                        maxLines: tight ? 1 : 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    AppButton(
+                      label: 'Book',
+                      icon: Icons.calendar_month_rounded,
+                      route: '/book/1',
+                    ),
+                  ],
                 ),
               ],
             ),
-            const SizedBox(height: 14),
-            Text(
-              doctor.hospital,
-              style: const TextStyle(color: AppColors.muted),
-            ),
-            const SizedBox(height: 10),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    'Clinic PKR ${doctor.fee}\nVideo PKR ${doctor.onlineFee}',
-                    style: const TextStyle(fontWeight: FontWeight.w800),
-                  ),
-                ),
-                AppButton(
-                  label: 'Book',
-                  icon: Icons.calendar_month_rounded,
-                  route: '/book/1',
-                ),
-              ],
-            ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
@@ -2815,12 +3088,17 @@ class PatientShell extends StatelessWidget {
                               ),
                             Expanded(
                               child: Text(
-                                title,
+                                context.tr(title),
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w900,
                                   fontSize: 18,
                                 ),
                               ),
+                            ),
+                            IconButton(
+                              tooltip: context.tr('Language'),
+                              onPressed: () => go(context, '/language'),
+                              icon: const Icon(Icons.language_rounded),
                             ),
                             IconButton(
                               onPressed: () => go(context, '/notifications'),
@@ -2852,26 +3130,28 @@ class PatientShell extends StatelessWidget {
                 context,
                 ['/home', '/appointments', '/records', '/wallet'][index],
               ),
-              destinations: const [
+              destinations: [
                 NavigationDestination(
-                  icon: Icon(Icons.home_outlined),
-                  selectedIcon: Icon(Icons.home_rounded),
-                  label: 'Home',
+                  icon: const Icon(Icons.home_outlined),
+                  selectedIcon: const Icon(Icons.home_rounded),
+                  label: context.tr('Home'),
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.calendar_today_outlined),
-                  selectedIcon: Icon(Icons.calendar_month_rounded),
-                  label: 'Appointments',
+                  icon: const Icon(Icons.calendar_today_outlined),
+                  selectedIcon: const Icon(Icons.calendar_month_rounded),
+                  label: context.tr('Appointments'),
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.description_outlined),
-                  selectedIcon: Icon(Icons.description_rounded),
-                  label: 'Records',
+                  icon: const Icon(Icons.description_outlined),
+                  selectedIcon: const Icon(Icons.description_rounded),
+                  label: context.tr('Records'),
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.account_balance_wallet_outlined),
-                  selectedIcon: Icon(Icons.account_balance_wallet_rounded),
-                  label: 'Wallet',
+                  icon: const Icon(Icons.account_balance_wallet_outlined),
+                  selectedIcon: const Icon(
+                    Icons.account_balance_wallet_rounded,
+                  ),
+                  label: context.tr('Wallet'),
                 ),
               ],
             )
@@ -2892,51 +3172,139 @@ class LanguageScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const SizedBox(height: 28),
-        const Center(child: BrandMark()),
-        const SizedBox(height: 28),
-        const Text(
-          'Choose your language',
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 25, fontWeight: FontWeight.w900),
-        ),
-        const SizedBox(height: 20),
-        _languageCard(context, 'English', 'Continue in English', '/login'),
-        _languageCard(
-          context,
-          'اردو',
-          'Urdu interface and AI questionnaire',
-          '/login',
-        ),
-      ],
+    return AnimatedBuilder(
+      animation: appSettings,
+      builder: (context, _) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: 28),
+            const Center(child: BrandMark()),
+            const SizedBox(height: 28),
+            Text(
+              context.tr('Choose your language'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 25, fontWeight: FontWeight.w900),
+            ),
+            const SizedBox(height: 22),
+            Text(
+              context.tr('Language'),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+            ),
+            const SizedBox(height: 10),
+            _SettingsChoice(
+              title: 'English',
+              subtitle: 'Continue in English',
+              icon: Icons.translate_rounded,
+              selected: appSettings.language == AppLanguage.english,
+              onTap: () => appSettings.setLanguage(AppLanguage.english),
+            ),
+            _SettingsChoice(
+              title: 'Urdu',
+              subtitle: 'Urdu interface and AI questionnaire',
+              icon: Icons.language_rounded,
+              selected: appSettings.language == AppLanguage.urdu,
+              onTap: () => appSettings.setLanguage(AppLanguage.urdu),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              context.tr('Appearance'),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+            ),
+            const SizedBox(height: 10),
+            _SettingsChoice(
+              title: 'Crystal',
+              subtitle: 'Crystal-clear digital healthcare for Pakistan',
+              icon: Icons.diamond_rounded,
+              color: AppColors.iris,
+              selected: appSettings.theme == AppThemeVariant.crystal,
+              onTap: () => appSettings.setTheme(AppThemeVariant.crystal),
+            ),
+            _SettingsChoice(
+              title: 'Ocean',
+              subtitle: 'Blue clinical workspace',
+              icon: Icons.water_drop_rounded,
+              color: AppColors.sapphire,
+              selected: appSettings.theme == AppThemeVariant.ocean,
+              onTap: () => appSettings.setTheme(AppThemeVariant.ocean),
+            ),
+            _SettingsChoice(
+              title: 'Emerald',
+              subtitle: 'Green care and wellness mode',
+              icon: Icons.eco_rounded,
+              color: AppColors.green,
+              selected: appSettings.theme == AppThemeVariant.emerald,
+              onTap: () => appSettings.setTheme(AppThemeVariant.emerald),
+            ),
+            const SizedBox(height: 14),
+            AppButton(label: 'Apply', route: '/home'),
+          ],
+        );
+      },
     );
   }
+}
 
-  Widget _languageCard(
-    BuildContext context,
-    String title,
-    String subtitle,
-    String route,
-  ) {
+class _SettingsChoice extends StatelessWidget {
+  const _SettingsChoice({
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.selected,
+    required this.onTap,
+    this.color = AppColors.teal,
+  });
+
+  final String title;
+  final String subtitle;
+  final IconData icon;
+  final bool selected;
+  final VoidCallback onTap;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: Card(
-        child: ListTile(
-          leading: const IconBubble(
-            icon: Icons.language_rounded,
-            color: AppColors.teal,
-            size: 42,
-          ),
-          title: Text(
-            title,
-            style: const TextStyle(fontWeight: FontWeight.w900),
-          ),
-          subtitle: Text(subtitle),
-          trailing: const Icon(Icons.chevron_right_rounded),
-          onTap: () => go(context, route),
+      child: CrystalPanel(
+        accent: selected ? color : AppColors.borderStrong,
+        onTap: onTap,
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          children: [
+            IconBubble(icon: icon, color: color, size: 42),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.tr(title),
+                    style: const TextStyle(fontWeight: FontWeight.w900),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    context.tr(subtitle),
+                    style: const TextStyle(
+                      color: AppColors.muted,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Icon(
+              selected
+                  ? Icons.radio_button_checked_rounded
+                  : Icons.radio_button_off_rounded,
+              color: selected ? color : AppColors.muted,
+            ),
+          ],
         ),
       ),
     );
@@ -2954,14 +3322,16 @@ class LoginScreen extends StatelessWidget {
         const SizedBox(height: 18),
         const BrandMark(),
         const SizedBox(height: 28),
-        const Text(
-          'Welcome back',
-          style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900),
+        Text(
+          context.tr('Welcome back'),
+          style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900),
         ),
         const SizedBox(height: 8),
-        const Text(
-          'Login with phone OTP to manage appointments, reports, prescriptions, and family members.',
-          style: TextStyle(color: AppColors.muted, height: 1.45),
+        Text(
+          context.tr(
+            'Login with phone OTP to manage appointments, reports, prescriptions, and family members.',
+          ),
+          style: const TextStyle(color: AppColors.muted, height: 1.45),
         ),
         const SizedBox(height: 20),
         TextFormField(
@@ -2987,9 +3357,9 @@ class OtpScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text(
-          'Enter the 6-digit code sent to your phone.',
-          style: TextStyle(color: AppColors.muted),
+        Text(
+          context.tr('Enter the 6-digit code sent to your phone.'),
+          style: const TextStyle(color: AppColors.muted),
         ),
         const SizedBox(height: 20),
         Row(
@@ -3009,7 +3379,7 @@ class OtpScreen extends StatelessWidget {
         ),
         const SizedBox(height: 20),
         AppButton(label: 'Verify & Continue', route: '/profile-setup'),
-        TextButton(onPressed: () {}, child: const Text('Resend code')),
+        TextButton(onPressed: () {}, child: Text(context.tr('Resend code'))),
       ],
     );
   }
@@ -3029,35 +3399,37 @@ class PatientFormScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          dependent ? 'Add a family member' : 'Complete your profile',
+          context.tr(
+            dependent ? 'Add a family member' : 'Complete your profile',
+          ),
           style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
         ),
         const SizedBox(height: 16),
         TextFormField(
           decoration: InputDecoration(
             prefixIcon: const Icon(Icons.person_rounded),
-            hintText: dependent ? 'Dependent name' : 'Full name',
+            hintText: context.tr(dependent ? 'Dependent name' : 'Full name'),
           ),
         ),
         const SizedBox(height: 12),
         TextFormField(
-          decoration: const InputDecoration(
-            prefixIcon: Icon(Icons.badge_rounded),
-            hintText: 'CNIC / Passport optional',
+          decoration: InputDecoration(
+            prefixIcon: const Icon(Icons.badge_rounded),
+            hintText: context.tr('CNIC / Passport optional'),
           ),
         ),
         const SizedBox(height: 12),
         TextFormField(
-          decoration: const InputDecoration(
-            prefixIcon: Icon(Icons.cake_rounded),
-            hintText: 'Age',
+          decoration: InputDecoration(
+            prefixIcon: const Icon(Icons.cake_rounded),
+            hintText: context.tr('Age'),
           ),
         ),
         const SizedBox(height: 12),
         TextFormField(
-          decoration: const InputDecoration(
-            prefixIcon: Icon(Icons.location_on_rounded),
-            hintText: 'City',
+          decoration: InputDecoration(
+            prefixIcon: const Icon(Icons.location_on_rounded),
+            hintText: context.tr('City'),
           ),
         ),
         const SizedBox(height: 18),
@@ -3153,30 +3525,34 @@ class PatientHomeScreen extends StatelessWidget {
               ),
             ],
           ),
-          child: const Column(
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Welcome, Muhammad Ali',
-                style: TextStyle(
+                context.tr('Welcome, Muhammad Ali'),
+                style: const TextStyle(
                   color: Colors.white,
                   fontSize: 22,
                   fontWeight: FontWeight.w900,
                 ),
               ),
-              SizedBox(height: 7),
+              const SizedBox(height: 7),
               Text(
-                'Pakistan Telehealth is ready for your next care step.',
-                style: TextStyle(color: Colors.white),
+                context.tr(
+                  'Pakistan Telehealth is ready for your next care step.',
+                ),
+                style: const TextStyle(color: Colors.white),
               ),
             ],
           ),
         ),
         const SizedBox(height: 16),
         TextFormField(
-          decoration: const InputDecoration(
-            prefixIcon: Icon(Icons.search_rounded),
-            hintText: 'Search doctors, specialties, tests, medicines...',
+          decoration: InputDecoration(
+            prefixIcon: const Icon(Icons.search_rounded),
+            hintText: context.tr(
+              'Search doctors, specialties, tests, medicines...',
+            ),
           ),
         ),
         const SizedBox(height: 16),
@@ -3191,20 +3567,20 @@ class PatientHomeScreen extends StatelessWidget {
               Icons.error_outline_rounded,
               color: AppColors.amber,
             ),
-            title: const Text(
-              'Not for Emergencies',
-              style: TextStyle(fontWeight: FontWeight.w900),
+            title: Text(
+              context.tr('Not for Emergencies'),
+              style: const TextStyle(fontWeight: FontWeight.w900),
             ),
-            subtitle: const Text(
-              'For medical emergencies, call 1122 immediately',
+            subtitle: Text(
+              context.tr('For medical emergencies, call 1122 immediately'),
             ),
             onTap: () => go(context, '/emergency'),
           ),
         ),
         const SizedBox(height: 18),
-        const Text(
-          'Quick Actions',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
+        Text(
+          context.tr('Quick Actions'),
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
         ),
         const SizedBox(height: 12),
         Wrap(
@@ -3244,10 +3620,11 @@ class MobileActionTile extends StatelessWidget {
           IconBubble(icon: item.icon, color: item.color, size: 54),
           const SizedBox(height: 8),
           Text(
-            item.title,
+            context.tr(item.title),
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
             maxLines: 2,
+            overflow: TextOverflow.ellipsis,
           ),
         ],
       ),
@@ -3799,7 +4176,7 @@ class PatientFeatureScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      model.title,
+                      context.tr(model.title),
                       style: const TextStyle(
                         fontSize: 21,
                         fontWeight: FontWeight.w900,
@@ -5475,14 +5852,18 @@ class ModulePage extends StatelessWidget {
                         fontWeight: FontWeight.w900,
                         color: AppColors.ink,
                       ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      model.subtitle,
+                      context.tr(model.subtitle),
                       style: const TextStyle(
                         color: AppColors.muted,
                         height: 1.45,
                       ),
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ],
                 ),
@@ -5493,7 +5874,7 @@ class ModulePage extends StatelessWidget {
         const SizedBox(height: 18),
         ResponsiveGrid(
           minItemWidth: 340,
-          aspectRatio: 1.55,
+          aspectRatio: 1.25,
           children: [
             for (final block in model.blocks)
               DetailCard(title: block.$1, lines: block.$2),
@@ -5540,51 +5921,66 @@ class DetailCard extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(8),
         onTap: action,
-        child: Padding(
-          padding: const EdgeInsets.all(18),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w900,
-                ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final tight =
+                constraints.maxHeight < 260 || constraints.maxWidth < 380;
+            final visibleLines = tight ? lines.take(3) : lines;
+            return Padding(
+              padding: EdgeInsets.all(tight ? 14 : 18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.tr(title),
+                    style: TextStyle(
+                      fontSize: tight ? 16 : 18,
+                      fontWeight: FontWeight.w900,
+                    ),
+                    maxLines: tight ? 1 : 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  SizedBox(height: tight ? 8 : 12),
+                  for (final line in visibleLines)
+                    Padding(
+                      padding: EdgeInsets.only(bottom: tight ? 6 : 8),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(
+                            Icons.check_circle_rounded,
+                            color: AppColors.green,
+                            size: tight ? 16 : 18,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              context.tr(line),
+                              style: TextStyle(
+                                color: AppColors.muted,
+                                fontSize: tight ? 13 : 14,
+                              ),
+                              maxLines: tight ? 1 : 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  if (action != null) ...[
+                    const Spacer(),
+                    const Align(
+                      alignment: Alignment.bottomRight,
+                      child: Icon(
+                        Icons.chevron_right_rounded,
+                        color: AppColors.teal,
+                      ),
+                    ),
+                  ],
+                ],
               ),
-              const SizedBox(height: 12),
-              for (final line in lines)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Icon(
-                        Icons.check_circle_rounded,
-                        color: AppColors.green,
-                        size: 18,
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          line,
-                          style: const TextStyle(color: AppColors.muted),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              const Spacer(),
-              if (action != null)
-                const Align(
-                  alignment: Alignment.bottomRight,
-                  child: Icon(
-                    Icons.chevron_right_rounded,
-                    color: AppColors.teal,
-                  ),
-                ),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );
