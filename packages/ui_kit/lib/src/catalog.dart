@@ -30,6 +30,20 @@ const quickActions = [
     route: '/web/doctors',
   ),
   ActionItem(
+    title: 'Instant Doctor',
+    subtitle: 'Get relief in a click',
+    icon: Icons.bolt_rounded,
+    color: AppColors.amber,
+    route: '/web/doctors',
+  ),
+  ActionItem(
+    title: 'Weight Loss Clinic',
+    subtitle: 'Healthy lifestyle',
+    icon: Icons.monitor_weight_rounded,
+    color: AppColors.green,
+    route: '/web/doctors',
+  ),
+  ActionItem(
     title: 'Lab Tests',
     subtitle: '5,000+ verified tests',
     icon: Icons.science_rounded,

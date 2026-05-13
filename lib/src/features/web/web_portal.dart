@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:shared_utils/shared_utils.dart';
 import 'package:ui_kit/ui_kit.dart';
@@ -255,12 +257,15 @@ class WebHomeScreen extends StatelessWidget {
                 constraints: const BoxConstraints(maxWidth: 1400),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 38,
-                    vertical: 120,
+                    horizontal: 32,
+                    vertical: 38,
                   ),
                   child: LayoutBuilder(
                     builder: (context, constraints) {
                       final wide = constraints.maxWidth > 760;
+                      final titleWidth = math.min(constraints.maxWidth, 820);
+                      final subtitleWidth = math.min(constraints.maxWidth, 780);
+                      final searchWidth = math.min(constraints.maxWidth, 980);
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -269,45 +274,41 @@ class WebHomeScreen extends StatelessWidget {
                             color: AppColors.teal,
                             icon: Icons.verified_user_rounded,
                           ),
-                          const SizedBox(height: 32),
-                          ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 980),
-                            child: RichText(
-                              text: TextSpan(
-                                style: TextStyle(
-                                  color: AppColors.ink,
-                                  fontSize: wide ? 58 : 38,
-                                  height: 1.28,
-                                  fontWeight: FontWeight.w900,
-                                  letterSpacing: 0,
-                                ),
-                                children: const [
-                                  TextSpan(text: "Pakistan's trusted "),
-                                  TextSpan(
-                                    text: 'digital front door',
-                                    style: TextStyle(color: AppColors.teal),
-                                  ),
-                                  TextSpan(text: ' to healthcare'),
-                                ],
+                          const SizedBox(height: 16),
+                          SizedBox(
+                            width: titleWidth.toDouble(),
+                            child: Text(
+                              context.tr('Find the Best Doctor Near You'),
+                              style: TextStyle(
+                                color: AppColors.ink,
+                                fontSize: wide ? 34 : 26,
+                                height: 1.16,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 0,
                               ),
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          const SizedBox(height: 24),
-                          ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 920),
+                          const SizedBox(height: 10),
+                          SizedBox(
+                            width: subtitleWidth.toDouble(),
                             child: Text(
                               context.tr(
                                 'Find verified doctors, book lab and radiology tests, order authentic medicines, and access your reports - all in one place.',
                               ),
                               style: const TextStyle(
-                                fontSize: 22,
+                                fontSize: 16,
                                 color: AppColors.muted,
-                                height: 1.55,
+                                height: 1.45,
                               ),
                             ),
                           ),
-                          const SizedBox(height: 40),
-                          const HeroSearchCard(),
+                          const SizedBox(height: 22),
+                          SizedBox(
+                            width: searchWidth.toDouble(),
+                            child: const HeroSearchCard(),
+                          ),
                         ],
                       );
                     },
@@ -316,20 +317,16 @@ class WebHomeScreen extends StatelessWidget {
               ),
             ),
           ),
-          Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 1440),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(32, 64, 32, 26),
-                child: ResponsiveGrid(
-                  minItemWidth: 360,
-                  aspectRatio: 1.68,
-                  spacing: 20,
-                  children: [
-                    for (final item in quickActions) FeatureCard(item: item),
-                  ],
-                ),
-              ),
+          PageSection(
+            title: 'How can we help you today?',
+            child: ResponsiveGrid(
+              minItemWidth: 180,
+              aspectRatio: 1.55,
+              spacing: 12,
+              children: [
+                for (final item in quickActions)
+                  FeatureCard(item: item, dense: true),
+              ],
             ),
           ),
           PageSection(
@@ -342,9 +339,9 @@ class WebHomeScreen extends StatelessWidget {
               route: '/web/doctors',
             ),
             child: ResponsiveGrid(
-              minItemWidth: 240,
-              aspectRatio: 1.35,
-              spacing: 16,
+              minItemWidth: 170,
+              aspectRatio: 1.25,
+              spacing: 12,
               children: [
                 for (final item in specialties) MiniFeatureTile(item: item),
               ],
@@ -354,9 +351,9 @@ class WebHomeScreen extends StatelessWidget {
             title: 'Browse by symptom or condition',
             subtitle: 'Get matched to the right specialist',
             child: ResponsiveGrid(
-              minItemWidth: 250,
-              aspectRatio: 3.05,
-              spacing: 16,
+              minItemWidth: 180,
+              aspectRatio: 3.2,
+              spacing: 12,
               children: [
                 for (final item in symptoms) SoftActionTile(item: item),
               ],
@@ -372,9 +369,9 @@ class WebHomeScreen extends StatelessWidget {
               route: '/web/labs',
             ),
             child: ResponsiveGrid(
-              minItemWidth: 360,
-              aspectRatio: .68,
-              spacing: 20,
+              minItemWidth: 300,
+              aspectRatio: .85,
+              spacing: 14,
               children: [
                 for (final offer in healthPackageOffers)
                   PackageCard(offer: offer),
@@ -387,9 +384,9 @@ class WebHomeScreen extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(32, 22, 32, 44),
                 child: ResponsiveGrid(
-                  minItemWidth: 270,
-                  aspectRatio: 1.28,
-                  spacing: 16,
+                  minItemWidth: 240,
+                  aspectRatio: 1.55,
+                  spacing: 12,
                   children: const [
                     PlatformCard(
                       title: 'Patient Mobile App',
@@ -433,12 +430,12 @@ class HeroSearchCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 960),
+      constraints: const BoxConstraints(maxWidth: 980),
       child: LayoutBuilder(
         builder: (context, constraints) {
           final stacked = constraints.maxWidth < 680;
           final cityField = SizedBox(
-            width: stacked ? double.infinity : 240,
+            width: stacked ? double.infinity : 200,
             child: DropdownButtonFormField<String>(
               isExpanded: true,
               initialValue: 'Lahore',
@@ -461,7 +458,7 @@ class HeroSearchCard extends StatelessWidget {
             ),
           );
           final button = SizedBox(
-            width: stacked ? double.infinity : 110,
+            width: stacked ? double.infinity : 96,
             child: AppButton(label: 'Search', route: '/web/doctors'),
           );
           final fields = stacked
@@ -469,18 +466,18 @@ class HeroSearchCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     cityField,
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 8),
                     searchField,
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 8),
                     button,
                   ],
                 )
               : Row(
                   children: [
                     cityField,
-                    const SizedBox(width: 14),
+                    const SizedBox(width: 10),
                     Expanded(child: searchField),
-                    const SizedBox(width: 14),
+                    const SizedBox(width: 10),
                     button,
                   ],
                 );
@@ -488,25 +485,25 @@ class HeroSearchCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                padding: const EdgeInsets.all(15),
+                padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(8),
                   boxShadow: const [
                     BoxShadow(
                       color: AppColors.shadow,
-                      blurRadius: 22,
-                      offset: Offset(0, 10),
+                      blurRadius: 16,
+                      offset: Offset(0, 8),
                     ),
                   ],
                 ),
                 child: fields,
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 12),
               Wrap(
                 crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 10,
-                runSpacing: 10,
+                spacing: 8,
+                runSpacing: 8,
                 children: [
                   const Text(
                     'Popular:',
@@ -762,7 +759,7 @@ class PackageCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CrystalPanel(
-      padding: const EdgeInsets.all(30),
+      padding: const EdgeInsets.all(18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -770,18 +767,18 @@ class PackageCard extends StatelessWidget {
           const Spacer(),
           Text(
             context.tr(offer.title),
-            style: const TextStyle(fontSize: 23, fontWeight: FontWeight.w900),
+            style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
-          const SizedBox(height: 26),
+          const SizedBox(height: 14),
           Text(
             '${offer.tests} - Home sample available',
-            style: const TextStyle(color: AppColors.muted, fontSize: 16),
+            style: const TextStyle(color: AppColors.muted, fontSize: 13),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
-          const SizedBox(height: 34),
+          const SizedBox(height: 20),
           Wrap(
             crossAxisAlignment: WrapCrossAlignment.end,
             spacing: 10,
@@ -791,7 +788,7 @@ class PackageCard extends StatelessWidget {
                 offer.price,
                 style: const TextStyle(
                   color: AppColors.tealDark,
-                  fontSize: 26,
+                  fontSize: 22,
                   fontWeight: FontWeight.w900,
                 ),
               ),
@@ -800,12 +797,12 @@ class PackageCard extends StatelessWidget {
                 style: const TextStyle(
                   color: Color(0xFF9AAAC0),
                   decoration: TextDecoration.lineThrough,
-                  fontSize: 16,
+                  fontSize: 13,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 34),
+          const SizedBox(height: 20),
           SizedBox(
             width: double.infinity,
             child: AppButton(label: 'Book Now', route: offer.route),

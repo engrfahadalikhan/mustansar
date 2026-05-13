@@ -40,8 +40,8 @@ class PatientShell extends StatelessWidget {
                   child: Column(
                     children: [
                       Container(
-                        height: 64,
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        height: 56,
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
                         decoration: const BoxDecoration(
                           color: AppColors.surface,
                           border: Border(
@@ -62,7 +62,7 @@ class PatientShell extends StatelessWidget {
                                 context.tr(title),
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w900,
-                                  fontSize: 18,
+                                  fontSize: 17,
                                 ),
                               ),
                             ),
@@ -82,7 +82,7 @@ class PatientShell extends StatelessWidget {
                       ),
                       Expanded(
                         child: SingleChildScrollView(
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsets.all(12),
                           child: child,
                         ),
                       ),
@@ -205,7 +205,7 @@ class PatientHomeScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Container(
-          padding: const EdgeInsets.all(22),
+          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
               begin: Alignment.topLeft,
@@ -217,7 +217,7 @@ class PatientHomeScreen extends StatelessWidget {
               BoxShadow(
                 color: AppColors.shadow,
                 blurRadius: 20,
-                offset: Offset(0, 10),
+                offset: Offset(0, 8),
               ),
             ],
           ),
@@ -228,28 +228,29 @@ class PatientHomeScreen extends StatelessWidget {
                 context.tr('Welcome, Muhammad Ali'),
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 22,
+                  fontSize: 19,
                   fontWeight: FontWeight.w900,
                 ),
               ),
-              const SizedBox(height: 7),
+              const SizedBox(height: 5),
               Text(
                 context.tr('MediVerse is ready for your next care step.'),
-                style: const TextStyle(color: Colors.white),
+                style: const TextStyle(color: Colors.white, fontSize: 13),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
         TextFormField(
           decoration: InputDecoration(
+            isDense: true,
             prefixIcon: const Icon(Icons.search_rounded),
             hintText: context.tr(
               'Search doctors, specialties, tests, medicines...',
             ),
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
         Card(
           color: const Color(0xFFFFFBEB),
           shape: RoundedRectangleBorder(
@@ -257,6 +258,8 @@ class PatientHomeScreen extends StatelessWidget {
             side: const BorderSide(color: Color(0xFFFDE68A)),
           ),
           child: ListTile(
+            dense: true,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 12),
             leading: const Icon(
               Icons.error_outline_rounded,
               color: AppColors.amber,
@@ -271,27 +274,31 @@ class PatientHomeScreen extends StatelessWidget {
             onTap: () => go(context, '/emergency'),
           ),
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 14),
         Text(
           context.tr('Quick Actions'),
-          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
+          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
         ),
-        const SizedBox(height: 12),
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          runSpacing: 18,
-          children: [
-            for (final item in mobileActions)
-              SizedBox(
-                width: 180,
-                height: 108,
-                child: MobileActionTile(item: item),
-              ),
-          ],
+        const SizedBox(height: 8),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final columns = constraints.maxWidth < 350 ? 3 : 4;
+            return GridView.count(
+              crossAxisCount: columns,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              crossAxisSpacing: 8,
+              mainAxisSpacing: 8,
+              childAspectRatio: .9,
+              children: [
+                for (final item in mobileActions) MobileActionTile(item: item),
+              ],
+            );
+          },
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 14),
         const AppointmentSummaryCard(),
-        const SizedBox(height: 18),
+        const SizedBox(height: 14),
         const PromoCarousel(),
       ],
     );
@@ -305,18 +312,28 @@ class MobileActionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(8),
+    return CrystalPanel(
       onTap: item.route == null ? null : () => go(context, item.route!),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          IconBubble(icon: item.icon, color: item.color, size: 54),
-          const SizedBox(height: 8),
+          ServiceAssetIcon(
+            title: item.title,
+            fallbackIcon: item.icon,
+            color: item.color,
+            size: 32,
+            soft: true,
+          ),
+          const SizedBox(height: 4),
           Text(
             context.tr(item.title),
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+            style: const TextStyle(
+              fontSize: 10.5,
+              fontWeight: FontWeight.w900,
+              height: 1.08,
+            ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
@@ -333,7 +350,7 @@ class AppointmentSummaryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -348,9 +365,9 @@ class AppointmentSummaryCard extends StatelessWidget {
                 const Pill('Today 5:30 PM', color: AppColors.green),
               ],
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             DoctorCard(doctor: doctors.first, compact: true),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             Row(
               children: [
                 Expanded(
@@ -389,22 +406,31 @@ class PromoCarousel extends StatelessWidget {
           'Offers',
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
         ),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: const [
-            PromoCard(
-              title: 'Free Home Sample Collection',
-              code: 'LABFREE',
-              color: AppColors.purple,
-            ),
-            PromoCard(
-              title: '20% OFF on Medicines',
-              code: 'MEDS20',
-              color: AppColors.blue,
-            ),
-          ],
+        const SizedBox(height: 8),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final cardWidth = constraints.maxWidth < 340
+                ? constraints.maxWidth
+                : (constraints.maxWidth - 10) / 2;
+            return Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                PromoCard(
+                  width: cardWidth,
+                  title: 'Free Home Sample Collection',
+                  code: 'LABFREE',
+                  color: AppColors.purple,
+                ),
+                PromoCard(
+                  width: cardWidth,
+                  title: '20% OFF on Medicines',
+                  code: 'MEDS20',
+                  color: AppColors.blue,
+                ),
+              ],
+            );
+          },
         ),
       ],
     );
@@ -417,17 +443,19 @@ class PromoCard extends StatelessWidget {
     required this.title,
     required this.code,
     required this.color,
+    this.width = 172,
   });
 
   final String title;
   final String code;
   final Color color;
+  final double width;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 180,
-      padding: const EdgeInsets.all(16),
+      width: width,
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(8),
@@ -440,9 +468,12 @@ class PromoCard extends StatelessWidget {
             style: const TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.w900,
+              fontSize: 13,
             ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
           Text(code, style: const TextStyle(color: Colors.white70)),
         ],
       ),

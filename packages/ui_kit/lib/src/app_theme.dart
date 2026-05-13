@@ -83,6 +83,7 @@ ThemeData themeFor(AppThemeVariant variant) {
 
   return ThemeData(
     useMaterial3: true,
+    visualDensity: VisualDensity.compact,
     fontFamily: GoogleFonts.manrope().fontFamily,
     fontFamilyFallback: const ['Inter', 'Segoe UI', 'Roboto', 'Arial'],
     scaffoldBackgroundColor: bg,
@@ -112,7 +113,7 @@ ThemeData themeFor(AppThemeVariant variant) {
         backgroundColor: primary,
         foregroundColor: Colors.white,
         elevation: 0,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         textStyle: heading(fontWeight: FontWeight.w800, letterSpacing: 0),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
@@ -121,7 +122,7 @@ ThemeData themeFor(AppThemeVariant variant) {
       style: OutlinedButton.styleFrom(
         foregroundColor: primary,
         side: const BorderSide(color: AppColors.borderStrong),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         textStyle: heading(fontWeight: FontWeight.w800, letterSpacing: 0),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
@@ -160,6 +161,8 @@ ThemeData themeFor(AppThemeVariant variant) {
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: AppColors.soft,
+      isDense: true,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8),
         borderSide: BorderSide.none,

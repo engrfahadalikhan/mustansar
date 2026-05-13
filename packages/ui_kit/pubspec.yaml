@@ -9,6 +9,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_svg: ^2.3.0
   google_fonts: ^8.1.0
   shared_models:
     path: ../shared_models
@@ -17,3 +18,7 @@ dependencies:
 
 dev_dependencies:
   flutter_lints: ^5.0.0
+
+flutter:
+  assets:
+    - assets/icons/

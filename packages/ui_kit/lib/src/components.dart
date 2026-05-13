@@ -1,11 +1,39 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shared_utils/shared_utils.dart';
 
 import 'action_item.dart';
 import 'app_colors.dart';
 import 'navigation.dart';
+
+const _serviceIconAssets = <String, String>{
+  'Find Doctor': 'assets/icons/find_doctor.svg',
+  'Find Doctors': 'assets/icons/find_doctor.svg',
+  'Video Consultation': 'assets/icons/video_consultation.svg',
+  'In-clinic Visit': 'assets/icons/clinic_visit.svg',
+  'Appointments': 'assets/icons/appointments.svg',
+  'Lab Tests': 'assets/icons/lab_tests.svg',
+  'Labs': 'assets/icons/lab_tests.svg',
+  'Radiology': 'assets/icons/radiology.svg',
+  'Medicine Delivery': 'assets/icons/medicines.svg',
+  'Medicines': 'assets/icons/medicines.svg',
+  'Pharmacy': 'assets/icons/pharmacy.svg',
+  'Health Hub': 'assets/icons/health_hub.svg',
+  'Hospitals': 'assets/icons/hospitals.svg',
+  'Home Sample': 'assets/icons/home_sample.svg',
+  'Health Plans': 'assets/icons/health_plans.svg',
+  'Ask Doctor': 'assets/icons/ask_doctor.svg',
+  'Records': 'assets/icons/records.svg',
+  'Wallet': 'assets/icons/wallet.svg',
+  'Emergency': 'assets/icons/emergency.svg',
+  'AI Symptom': 'assets/icons/ai_symptom.svg',
+  'Weight Loss Clinic': 'assets/icons/weight_loss.svg',
+  'Instant Doctor': 'assets/icons/instant_doctor.svg',
+};
+
+String? serviceIconAssetFor(String title) => _serviceIconAssets[title];
 
 class CrystalPanel extends StatelessWidget {
   const CrystalPanel({
@@ -31,8 +59,8 @@ class CrystalPanel extends StatelessWidget {
         boxShadow: const [
           BoxShadow(
             color: AppColors.shadow,
-            blurRadius: 18,
-            offset: Offset(0, 8),
+            blurRadius: 12,
+            offset: Offset(0, 6),
           ),
         ],
       ),
@@ -155,7 +183,7 @@ class AppButton extends StatelessWidget {
       style: FilledButton.styleFrom(
         backgroundColor: AppColors.teal,
         foregroundColor: Colors.white,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
       onPressed: handler,
@@ -168,9 +196,9 @@ class ResponsiveGrid extends StatelessWidget {
   const ResponsiveGrid({
     super.key,
     required this.children,
-    this.minItemWidth = 250,
-    this.aspectRatio = 1.65,
-    this.spacing = 16,
+    this.minItemWidth = 220,
+    this.aspectRatio = 1.8,
+    this.spacing = 12,
   });
 
   final List<Widget> children;
@@ -219,7 +247,7 @@ class PageSection extends StatelessWidget {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 1220),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 36),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 26),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -233,7 +261,7 @@ class PageSection extends StatelessWidget {
                       Text(
                         context.tr(title),
                         style: const TextStyle(
-                          fontSize: 28,
+                          fontSize: 24,
                           fontWeight: FontWeight.w900,
                           color: AppColors.ink,
                         ),
@@ -244,7 +272,7 @@ class PageSection extends StatelessWidget {
                           context.tr(subtitle!),
                           style: const TextStyle(
                             color: AppColors.muted,
-                            fontSize: 16,
+                            fontSize: 14,
                           ),
                         ),
                       ],
@@ -254,7 +282,7 @@ class PageSection extends StatelessWidget {
                 if (trailing != null) trailing!,
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
             child,
           ],
         ),
@@ -274,20 +302,21 @@ class FeatureCard extends StatelessWidget {
     return CrystalPanel(
       accent: item.color,
       onTap: item.route == null ? null : () => go(context, item.route!),
-      padding: EdgeInsets.all(dense ? 18 : 26),
+      padding: EdgeInsets.all(dense ? 14 : 18),
       child: LayoutBuilder(
         builder: (context, constraints) {
           final tight =
-              constraints.maxHeight < 150 || constraints.maxWidth < 175;
+              constraints.maxHeight < 138 || constraints.maxWidth < 180;
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              IconBubble(
-                icon: item.icon,
+              ServiceAssetIcon(
+                title: item.title,
+                fallbackIcon: item.icon,
                 color: item.color,
-                size: tight ? 36 : (dense ? 42 : 60),
+                size: tight ? 34 : (dense ? 40 : 48),
               ),
+              SizedBox(height: tight ? 8 : 12),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -295,19 +324,19 @@ class FeatureCard extends StatelessWidget {
                     context.tr(item.title),
                     style: TextStyle(
                       fontWeight: FontWeight.w900,
-                      fontSize: tight ? 15 : (dense ? 16 : 21),
+                      fontSize: tight ? 14 : (dense ? 15 : 18),
                       color: AppColors.ink,
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
                   if (!tight) ...[
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 5),
                     Text(
                       context.tr(item.subtitle),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.muted,
-                        fontSize: 16,
+                        fontSize: dense ? 12 : 13,
                         fontWeight: FontWeight.w500,
                       ),
                       maxLines: 2,
@@ -333,19 +362,25 @@ class MiniFeatureTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return CrystalPanel(
       onTap: item.route == null ? null : () => go(context, item.route!),
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(12),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          IconBubble(icon: item.icon, color: item.color, size: 50, soft: true),
-          const SizedBox(height: 14),
+          ServiceAssetIcon(
+            title: item.title,
+            fallbackIcon: item.icon,
+            color: item.color,
+            size: 40,
+            soft: true,
+          ),
+          const SizedBox(height: 8),
           Text(
             context.tr(item.title),
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontWeight: FontWeight.w900,
               color: AppColors.ink,
-              fontSize: 16,
+              fontSize: 13,
             ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
@@ -365,18 +400,24 @@ class SoftActionTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return CrystalPanel(
       onTap: item.route == null ? null : () => go(context, item.route!),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(11),
       child: Row(
         children: [
-          IconBubble(icon: item.icon, color: item.color, size: 46, soft: true),
-          const SizedBox(width: 16),
+          ServiceAssetIcon(
+            title: item.title,
+            fallbackIcon: item.icon,
+            color: item.color,
+            size: 34,
+            soft: true,
+          ),
+          const SizedBox(width: 10),
           Expanded(
             child: Text(
               context.tr(item.title),
               style: const TextStyle(
                 fontWeight: FontWeight.w900,
                 color: AppColors.ink,
-                fontSize: 16,
+                fontSize: 13,
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -408,7 +449,7 @@ class PlatformCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(8),
       onTap: () => go(context, route),
       child: Container(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           gradient: LinearGradient(colors: colors),
           borderRadius: BorderRadius.circular(8),
@@ -422,12 +463,12 @@ class PlatformCard extends StatelessWidget {
               style: const TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.w900,
-                fontSize: 20,
+                fontSize: 17,
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
             Text(
               context.tr(subtitle),
               style: const TextStyle(
@@ -437,7 +478,7 @@ class PlatformCard extends StatelessWidget {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 12),
             const Text(
               'Open ->',
               style: TextStyle(
@@ -447,6 +488,51 @@ class PlatformCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class ServiceAssetIcon extends StatelessWidget {
+  const ServiceAssetIcon({
+    super.key,
+    required this.title,
+    required this.fallbackIcon,
+    required this.color,
+    this.size = 42,
+    this.soft = false,
+  });
+
+  final String title;
+  final IconData fallbackIcon;
+  final Color color;
+  final double size;
+  final bool soft;
+
+  @override
+  Widget build(BuildContext context) {
+    final asset = serviceIconAssetFor(title);
+    final background = Color.alphaBlend(color.withAlpha(18), Colors.white);
+    final borderColor = color.withAlpha(30);
+    if (asset == null) {
+      return IconBubble(
+        icon: fallbackIcon,
+        color: color,
+        size: size,
+        soft: soft,
+      );
+    }
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: borderColor),
+      ),
+      child: Padding(
+        padding: EdgeInsets.all(math.max(3, size * .1)),
+        child: SvgPicture.asset(asset, package: 'ui_kit', fit: BoxFit.contain),
       ),
     );
   }

@@ -20,14 +20,14 @@ class DoctorCard extends StatelessWidget {
               constraints.maxHeight < 270 ||
               constraints.maxWidth < 340;
           return Padding(
-            padding: EdgeInsets.all(tight ? 14 : 18),
+            padding: EdgeInsets.all(tight ? 11 : 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   children: [
                     CircleAvatar(
-                      radius: tight ? 24 : 30,
+                      radius: tight ? 20 : 28,
                       backgroundColor: AppColors.teal.withAlpha(32),
                       child: Text(
                         doctor.name.split(' ').last.characters.first,
@@ -37,7 +37,7 @@ class DoctorCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,6 +47,7 @@ class DoctorCard extends StatelessWidget {
                             style: const TextStyle(
                               fontWeight: FontWeight.w900,
                               color: AppColors.ink,
+                              fontSize: 13,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -55,7 +56,7 @@ class DoctorCard extends StatelessWidget {
                             '${doctor.specialty} - ${doctor.experience} yrs exp',
                             style: const TextStyle(
                               color: AppColors.muted,
-                              fontSize: 13,
+                              fontSize: 12,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -73,10 +74,10 @@ class DoctorCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: tight ? 10 : 14),
+                SizedBox(height: tight ? 8 : 12),
                 Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+                  spacing: 6,
+                  runSpacing: 6,
                   children: [
                     Pill(
                       tight ? '${doctor.rating}' : '${doctor.rating} rating',
@@ -97,7 +98,7 @@ class DoctorCard extends StatelessWidget {
                   ],
                 ),
                 if (!tight) ...[
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 10),
                   Text(
                     doctor.hospital,
                     style: const TextStyle(color: AppColors.muted),
@@ -105,7 +106,7 @@ class DoctorCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ],
-                SizedBox(height: tight ? 10 : 14),
+                SizedBox(height: tight ? 8 : 12),
                 Row(
                   children: [
                     Expanded(
