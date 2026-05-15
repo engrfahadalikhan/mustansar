@@ -331,7 +331,7 @@ class WebHomeScreen extends StatelessWidget {
           ),
           PageSection(
             title: 'Find by specialty',
-            subtitle: 'Top specialties consulted on MediVerse',
+            subtitle: 'Top specialties consulted on Pakistan Telehealth',
             trailing: AppButton(
               label: 'See all',
               icon: Icons.chevron_right_rounded,
@@ -556,7 +556,7 @@ class HeroPreviewPanel extends StatelessWidget {
                       style: const TextStyle(fontWeight: FontWeight.w900),
                     ),
                     Text(
-                      context.tr('MediVerse care intelligence'),
+                      context.tr('Pakistan Telehealth care intelligence'),
                       style: const TextStyle(color: AppColors.muted),
                     ),
                   ],

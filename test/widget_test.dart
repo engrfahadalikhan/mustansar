@@ -5,12 +5,12 @@ import 'package:pakistan_telehealth_super_app_flutter/main.dart';
 void main() {
   setUp(_resetSettings);
 
-  testWidgets('MediVerse opens the public web home', (tester) async {
+  testWidgets('Pakistan Telehealth opens the public web home', (tester) async {
     _setSurface(tester, const Size(1366, 768));
     await tester.pumpWidget(const MyApp());
     await tester.pump(const Duration(milliseconds: 100));
 
-    expect(find.text('MediVerse'), findsWidgets);
+    expect(find.text('Pakistan Telehealth'), findsWidgets);
     expect(find.text('12,000+ PMDC-verified providers'), findsOneWidget);
     expect(find.text('Video Consultation'), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -19,7 +19,7 @@ void main() {
   testWidgets('Patient home route renders mobile shell', (tester) async {
     await _pumpRoute(tester, '/home', size: const Size(390, 844));
 
-    expect(find.text('MediVerse'), findsWidgets);
+    expect(find.text('Pakistan Telehealth'), findsWidgets);
     expect(find.text('Welcome, Muhammad Ali'), findsOneWidget);
     expect(find.text('Find Doctor'), findsOneWidget);
     expect(tester.takeException(), isNull);

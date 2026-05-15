@@ -234,7 +234,9 @@ class PatientHomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: 5),
               Text(
-                context.tr('MediVerse is ready for your next care step.'),
+                context.tr(
+                  'Pakistan Telehealth is ready for your next care step.',
+                ),
                 style: const TextStyle(color: Colors.white, fontSize: 13),
               ),
             ],

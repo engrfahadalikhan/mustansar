@@ -1,4 +1,4 @@
-﻿name: firebase_services
+name: firebase_services
 description: "Firebase boundary and collection naming for the shared backend."
 publish_to: 'none'
 version: 0.1.0
@@ -9,6 +9,14 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  firebase_core: ^4.9.0
+  firebase_auth: ^6.5.1
+  cloud_firestore: ^6.4.1
+  firebase_storage: ^13.4.1
+  firebase_messaging: ^16.2.2
+  flutter_riverpod: ^2.6.1
+  shared_models:
+    path: ../shared_models
 
 dev_dependencies:
   flutter_lints: ^5.0.0

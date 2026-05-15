@@ -1,4 +1,4 @@
-package com.mediverse.pakistan_telehealth_super_app
+package com.pakistantelehealth.superapp
 
 import io.flutter.embedding.android.FlutterActivity
 

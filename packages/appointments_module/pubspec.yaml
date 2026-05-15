@@ -17,6 +17,7 @@ dependencies:
     path: ../ui_kit
   firebase_services:
     path: ../firebase_services
+  flutter_riverpod: ^2.6.1
 
 dev_dependencies:
   flutter_lints: ^5.0.0

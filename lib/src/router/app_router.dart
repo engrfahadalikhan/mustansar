@@ -270,7 +270,7 @@ class AppRouter {
         );
       case '/admin/insights':
         return const AdminShell(
-          title: 'MediVerse Insights',
+          title: 'Pakistan Telehealth Insights',
           child: EnterpriseModuleScreen(module: EnterpriseModule.insights),
         );
       default:

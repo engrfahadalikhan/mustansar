@@ -1,4 +1,5 @@
-﻿import 'package:flutter/foundation.dart';
+import 'package:firebase_services/firebase_services.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_utils/shared_utils.dart';
@@ -38,6 +39,12 @@ class TelehealthApp extends StatelessWidget {
       ),
     );
   }
+}
+
+Future<void> runTelehealthApp({String? initialRoute}) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await const TelehealthFirebaseBootstrapper().initialize();
+  runApp(TelehealthApp(initialRoute: initialRoute));
 }
 
 String appInitialRoute() {
